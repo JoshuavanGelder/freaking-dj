@@ -1,0 +1,426 @@
+{
+ "id": "mx3ao25b-rek2w",
+ "createdAt": "2026-11-30T13:19:04.126Z",
+ "mode": "bijsturen",
+ "vibe": "Standaard",
+ "adjust": "Ik skip nu veel. Live-sessie tot nu toe. Helemaal geluisterd: WHY – NF (Rap); You Can't Stop This – Alex Warren (Pop); Centuries – Fall Out Boy (Pop-rock). Geskipt: Believer – Imagine Dragons (Pop-rock, nieuw) na 16 s; Temperature – Sean Paul (Dance) na 4 s. Stem de rest hierop af: meer zoals wat helemaal geluisterd is, minder zoals wat geskipt is. Herhaal geen nummers die al gespeeld zijn.",
+ "adjustMode": "breed",
+ "now": "maandag 14:19",
+ "count": 15,
+ "spares": 5,
+ "newEvery": 4,
+ "freshStart": 8,
+ "profile": "standaard",
+ "profileNotes": [
+  "Profile STANDAARD: all the music Joshua likes, except worship. Not one genre or mood: his whole taste in one mix (current favourites, older favourites, and the genres he plays in other vibes, gym bangers included).",
+  "Build it from the whole pool, weighted towards `nu` tracks, recent plays and tracks marked `here` (fully played before in any non-worship vibe). Mix his genres and styles across the queue.",
+  "New tracks: popular songs that fit one of his genres. No worship / Christian music at all."
+ ],
+ "artistStart": null,
+ "worshipAllowed": false,
+ "eurovision": false,
+ "eurovisionFavorite": "Viva, Moldova! – Satoshi",
+ "rules": [
+  "Vooral nummers die ik ken uit mijn luistergeschiedenis: vooral mijn huidige favorieten plus een paar oudere om te herontdekken.",
+  "Per 3 à 4 bekende nummers ongeveer 1 populair nieuw nummer uit hetzelfde genre of dezelfde vibe.",
+  "De energie wisselt af, niet twee keer dezelfde artiest achter elkaar, geen dubbelen.",
+  "Een genre-vibe betekent nummers uit dat genre. Bij Eurovisie alleen echte Eurovisie-inzendingen (het inzendingsnummer zelf). Een artiest die ooit meedeed of presenteerde telt niet met zijn andere nummers.",
+  "Worship/christelijke muziek luister ik veel, maar alleen als ik erom vraag.",
+  "Mijn favoriete Eurovisie 2026-nummer is \"Viva, Moldova!\" (Satoshi, Moldavië). Dat zit altijd in een Eurovisie-wachtrij."
+ ],
+ "taste": [
+  "Coding/energie: Morgan Wallen, NF, Fall Out Boy, Avicii, Alan Walker, Egzod, LUM!X / Gabry Ponte, Imagine Dragons, Alex Warren, Flo Rida, Black Eyed Peas, AC/DC, Green Day, Sean Paul, YUNGBLUD, OneRepublic, Panic! At The Disco.",
+  "Eurovisie: Viva, Moldova!, Liekinheitin, Per sempre sì, Arcade, Heroes, Rim Tim Tagi Dim, Fuego, SHUM, Zitti e buoni, Voilà, Ferto, My System.",
+  "Frans/overig: Indila, Barbara Pravi, Shakira, KPop Demon Hunters (Golden, How It's Done)."
+ ],
+ "blockedArtists": [
+  "Loreen"
+ ],
+ "worshipArtists": [
+  "Josiah Queen",
+  "Hillsong",
+  "Elevation Worship",
+  "Lauren Daigle",
+  "Casting Crowns",
+  "Brandon Lake",
+  "Rend Collective",
+  "Bijbel Beukers"
+ ],
+ "provenExtra": [
+  "You Can't Stop This – Alex Warren",
+  "Last Night – Morgan Wallen",
+  "CLOUDS – NF",
+  "A Bar Song (Tipsy) – Shaboozey",
+  "MOTTO – NF",
+  "Centuries – Fall Out Boy",
+  "Temperature – Sean Paul",
+  "Ordinary – Alex Warren",
+  "Self Aware – LUM!X",
+  "WHY – NF",
+  "I Ain't Worried – OneRepublic",
+  "Ferto – Akylas",
+  "Let You Down – NF",
+  "Arcade – Duncan Laurence",
+  "Stefania (Kalush Orchestra) – KALUSH, Kalush Orchestra",
+  "Wasted Love – JJ",
+  "Beautiful Things – Benson Boone",
+  "Rim Tim Tagi Dim – Baby Lasagna",
+  "Cha Cha Cha – Käärijä",
+  "Fuego – Eleni Foureira",
+  "ZITTI E BUONI – Måneskin",
+  "I Had Some Help (Feat. Morgan Wallen) – Post Malone",
+  "I'm The Problem – Morgan Wallen",
+  "GIRL LIKE ME – Black Eyed Peas",
+  "Titanium (feat. Sia) – David Guetta",
+  "Play Hard (feat. Ne-Yo & Akon) – David Guetta, Ne-Yo, Akon",
+  "Lose Yourself – Eminem",
+  "Can't Hold Us (feat. Ray Dalton) – Macklemore",
+  "Heroes – Måns Zelmerlöw",
+  "The Code – Nemo",
+  "My System – FELICIA",
+  "Toy – Netta",
+  "SPACE MAN – Sam Ryder",
+  "Rise Like A Phoenix – Conchita Wurst",
+  "Tout l'univers – Gjon's Tears",
+  "ZARI – Marina Satti",
+  "Last Thing You Need (from GTAVI: The Album) – Morgan Wallen, Grand Theft Auto VI",
+  "Fast Car – Luke Combs",
+  "Lose Control - Piano Version – Teddy Swims",
+  "Heroes – Måns Zelmerlöw"
+ ],
+ "learned": {
+  "notInThisVibe": [
+   "High Hopes – Panic! At The Disco",
+   "Self Aware – LUM!X",
+   "Whiskey Glasses – Morgan Wallen",
+   "Don't You Worry Child (feat. John Martin) - Radio Edit – Swedish House Mafia",
+   "Thunder – Imagine Dragons",
+   "Give Me Everything (feat. Nayer) – Pitbull, AFROJACK, Ne-Yo, Nayer",
+   "MOTTO – NF",
+   "Arcade – Duncan Laurence",
+   "Ferto – Akylas",
+   "Wake Me Up – Avicii",
+   "Lean On – Major Lazer",
+   "Leave Me Alone – NF"
+  ],
+  "lessOften": [
+   "Sweet but Psycho – Ava Max (nieuw, 1× geskipt)",
+   "The Nights – Avicii (2× geskipt sinds 21-11)",
+   "HOT TO GO! – Chappell Roan (nieuw, 1× geskipt)",
+   "Life is a Highway – Rascal Flatts (nieuw, 1× geskipt)",
+   "Take It Off – Kesha (nieuw, 1× geskipt)",
+   "Messy – Lola Young (nieuw, 1× geskipt)",
+   "Closer – The Chainsmokers (nieuw, 1× geskipt)",
+   "Jireh (feat. Chandler Moore & Naomi Raine) – Elevation Worship (nieuw, 1× geskipt)",
+   "Sailor Song – Gigi Perez (nieuw, 1× geskipt)"
+  ],
+  "disliked": [
+   "Hard Rock Hallelujah – Lordi",
+   "TEXAS HOLD 'EM – Beyoncé",
+   "Beautiful Crazy – Luke Combs",
+   "Need A Favor – Jelly Roll",
+   "Faded – Alan Walker",
+   "Hey Brother – Avicii",
+   "Lonely Boy – The Black Keys",
+   "Sugar, We're Goin Down – Fall Out Boy",
+   "Immortals – Fall Out Boy",
+   "House of The Lord – Phil Wickham",
+   "Dance Monkey – Tones And I",
+   "Rap God – Eminem",
+   "Cruel Summer – Taylor Swift",
+   "Lies Lies Lies – Morgan Wallen",
+   "Mr. Brightside – The Killers"
+  ],
+  "resting": [],
+  "avoidArtists": [],
+  "lessArtists": [],
+  "retest": [],
+  "lessStyles": []
+ },
+ "avoid": [
+  "CLOUDS – NF",
+  "A Bar Song (Tipsy) – Shaboozey",
+  "Centuries – Fall Out Boy",
+  "You Can't Stop This – Alex Warren",
+  "WHY – NF",
+  "Last Night – Morgan Wallen",
+  "A Bar Song (Tipsy) – Shaboozey",
+  "CLOUDS – NF",
+  "Temperature – Sean Paul",
+  "Believer – Imagine Dragons",
+  "Centuries – Fall Out Boy",
+  "You Can't Stop This – Alex Warren",
+  "WHY – NF",
+  "Last Night – Morgan Wallen",
+  "Temperature – Sean Paul",
+  "Believer – Imagine Dragons",
+  "Centuries – Fall Out Boy",
+  "You Can't Stop This – Alex Warren",
+  "WHY – NF",
+  "CLOUDS – NF",
+  "A Bar Song (Tipsy) – Shaboozey"
+ ],
+ "previous": [
+  {
+   "ref": "t2",
+   "title": "Levitating (feat. DaBaby)",
+   "artist": "Dua Lipa, DaBaby",
+   "style": "Dance",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Pump It",
+   "artist": "Black Eyed Peas",
+   "style": "Dance",
+   "isNew": true
+  },
+  {
+   "ref": "t5",
+   "title": "Burning Down",
+   "artist": "Alex Warren",
+   "style": "Pop",
+   "isNew": false
+  },
+  {
+   "ref": "t13",
+   "title": "Viva, Moldova!",
+   "artist": "Satoshi",
+   "style": "Eurovisie",
+   "isNew": false
+  },
+  {
+   "ref": "t1",
+   "title": "The Real Slim Shady",
+   "artist": "Eminem",
+   "style": "Rap",
+   "isNew": false
+  },
+  {
+   "ref": "t12",
+   "title": "What I Want (feat. Tate McRae)",
+   "artist": "Morgan Wallen, Tate McRae",
+   "style": "Country",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Levels - Radio Edit",
+   "artist": "Avicii",
+   "style": "Dance",
+   "isNew": true
+  },
+  {
+   "ref": "t9",
+   "title": "On Top Of The World",
+   "artist": "Imagine Dragons",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "t27",
+   "title": "JUST LIKE YOU",
+   "artist": "NF",
+   "style": "Rap",
+   "isNew": false
+  },
+  {
+   "ref": "t11",
+   "title": "Club Can't Handle Me (feat. David Guetta)",
+   "artist": "Flo Rida, David Guetta",
+   "style": "Dance",
+   "isNew": false
+  },
+  {
+   "ref": "t8",
+   "title": "Voilà",
+   "artist": "Barbara Pravi",
+   "style": "Eurovisie",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Hips Don't Lie (feat. Wyclef Jean)",
+   "artist": "Shakira, Wyclef Jean",
+   "style": "Latin",
+   "isNew": true
+  },
+  {
+   "ref": "t17",
+   "title": "Been By Now",
+   "artist": "Morgan Wallen",
+   "style": "Country",
+   "isNew": false
+  },
+  {
+   "ref": "t26",
+   "title": "The Phoenix",
+   "artist": "Fall Out Boy",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "t7",
+   "title": "Bloodline",
+   "artist": "Alex Warren, Jelly Roll",
+   "style": "Pop",
+   "isNew": false
+  },
+  {
+   "ref": "t14",
+   "title": "Ainsi bas la vida",
+   "artist": "Indila",
+   "style": "Frans",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Uptown Funk (feat. Bruno Mars)",
+   "artist": "Mark Ronson, Bruno Mars",
+   "style": "Dance",
+   "isNew": true
+  },
+  {
+   "ref": "t22",
+   "title": "Counting Stars",
+   "artist": "OneRepublic",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "t30",
+   "title": "HOPE",
+   "artist": "NF",
+   "style": "Rap",
+   "isNew": false
+  },
+  {
+   "ref": "t33",
+   "title": "Cowgirls",
+   "artist": "Morgan Wallen, ERNEST",
+   "style": "Country",
+   "isNew": false
+  },
+  {
+   "ref": "t87",
+   "title": "T.N.T.",
+   "artist": "AC/DC",
+   "style": "Rock",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Basket Case",
+   "artist": "Green Day",
+   "style": "Rock",
+   "isNew": true
+  },
+  {
+   "ref": "t16",
+   "title": "Per sempre sì",
+   "artist": "Sal Da Vinci",
+   "style": "Eurovisie",
+   "isNew": false
+  },
+  {
+   "ref": "t6",
+   "title": "Hangover",
+   "artist": "Taio Cruz, Flo Rida",
+   "style": "Dance",
+   "isNew": false
+  },
+  {
+   "ref": "t21",
+   "title": "LOST",
+   "artist": "NF, Hopsin",
+   "style": "Rap",
+   "isNew": false
+  },
+  {
+   "ref": "t3",
+   "title": "Alors on danse - Radio Edit",
+   "artist": "Stromae",
+   "style": "Frans",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Beggin'",
+   "artist": "Måneskin",
+   "style": "Rock",
+   "isNew": true
+  },
+  {
+   "ref": "t95",
+   "title": "I Ain't Worried",
+   "artist": "OneRepublic",
+   "style": "Pop",
+   "isNew": false
+  },
+  {
+   "ref": "t4",
+   "title": "THAT'S A JOKE",
+   "artist": "NF",
+   "style": "Rap",
+   "isNew": false
+  },
+  {
+   "ref": "t10",
+   "title": "Play Hard (feat. Ne-Yo & Akon)",
+   "artist": "David Guetta, Ne-Yo, Akon",
+   "style": "Dance",
+   "isNew": false
+  },
+  {
+   "ref": "t120",
+   "title": "Bones",
+   "artist": "Imagine Dragons",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Wasted On You",
+   "artist": "Morgan Wallen",
+   "style": "Country",
+   "isNew": true
+  },
+  {
+   "ref": "t23",
+   "title": "Shut Up and Dance",
+   "artist": "WALK THE MOON",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "t31",
+   "title": "Carry You Home",
+   "artist": "Alex Warren",
+   "style": "Pop",
+   "isNew": false
+  },
+  {
+   "ref": "t19",
+   "title": "It's Time",
+   "artist": "Imagine Dragons",
+   "style": "Pop-rock",
+   "isNew": false
+  },
+  {
+   "ref": "t29",
+   "title": "ONLY THING LEFT",
+   "artist": "Alex Warren",
+   "style": "Pop",
+   "isNew": false
+  },
+  {
+   "ref": "",
+   "title": "Thunderstruck",
+   "artist": "AC/DC",
+   "style": "Rock",
+   "isNew": true
+  }
+ ],
+ "pool": "t1|The Real Slim Shady|Eminem|nu|2x recent|here 3x\nt2|Levitating (feat. DaBaby)|Dua Lipa, DaBaby|nu|1x recent|here 4x\nt3|Alors on danse - Radio Edit|Stromae|nu|1x recent|here 2x\nt4|THAT'S A JOKE|NF|nu|1x recent|here 6x\nt5|Burning Down|Alex Warren|nu|1x recent|here 14x\nt6|Hangover|Taio Cruz, Flo Rida|nu|1x recent|here 8x\nt7|Bloodline|Alex Warren, Jelly Roll|nu|1x recent|here 10x\nt8|Voilà|Barbara Pravi|nu|1x recent|here 8x\nt9|On Top Of The World|Imagine Dragons|nu|1x recent|here 6x\nt10|Play Hard (feat. Ne-Yo & Akon)|David Guetta, Ne-Yo, Akon|nu|here 7x\nt11|Club Can't Handle Me (feat. David Guetta)|Flo Rida, David Guetta|nu|here 9x\nt12|What I Want (feat. Tate McRae)|Morgan Wallen, Tate McRae|nu|1x recent|here 11x\nt13|Viva, Moldova!|Satoshi|nu|1x recent|here 8x\nt14|Ainsi bas la vida|Indila|nu|1x recent|here 5x\nt15|I Had Some Help (Feat. Morgan Wallen)|Post Malone, Morgan Wallen|nu|1x recent|here 6x\nt16|Per sempre sì|Sal Da Vinci|nu|1x recent|here 6x\nt17|Been By Now|Morgan Wallen|nu|2x recent|here 14x\nt18|Good Luck, Babe!|Chappell Roan|nu|here 5x\nt19|It's Time|Imagine Dragons|nu|1x recent|here 5x\nt20|Liekinheitin|Linda Lampenius, Pete Parkkonen|nu|1x recent|here 4x\nt21|LOST|NF, Hopsin|nu|1x recent|here 11x\nt22|Counting Stars|OneRepublic|nu|1x recent|here 4x\nt23|Shut Up and Dance|WALK THE MOON|nu|here 5x\nt24|Thnks fr th Mmrs|Fall Out Boy|nu|1x recent|here 3x\nt25|Grindin'|NF, Marty|nu|1x recent|here 6x\nt26|The Phoenix|Fall Out Boy|nu|1x recent|here 9x\nt27|JUST LIKE YOU|NF|nu|1x recent|here 12x\nt28|Eternity|Alex Warren|nu|1x recent|here 1x\nt29|ONLY THING LEFT|Alex Warren|nu|1x recent|here 3x\nt30|HOPE|NF|nu|1x recent|here 11x\nt31|Carry You Home|Alex Warren|nu|1x recent|here 3x\nt32|Let's Get It Started - Spike Mix|Black Eyed Peas|nu|1x recent|here 3x\nt33|Cowgirls|Morgan Wallen, ERNEST|nu|1x recent|here 7x\nt34|Bangaranga|DARA|ouder|here 2x\nt35|Adventure of a Lifetime|Coldplay|ouder|here 1x\nt36|Fairytale|Alexander Rybak|ouder|here 2x\nt37|Blinding Lights|The Weeknd|ouder|here 1x\nt38|Kickstart My Heart|Mötley Crüe|ouder|here 2x\nt39|Crazy|Gnarls Barkley, CeeLo Green, Danger Mouse|nu\nt40|Danza Kuduro|Don Omar, Lucenzo|nu\nt41|The Nights|Avicii|nu|skipped lately\nt42|Sucker for Pain (with Wiz Khalifa, Imagine Dragons, Logic & Ty Dolla $ign feat. X Ambassadors)|Lil Wayne, Wiz Khalifa, Imagine Dragons, X Ambassadors, Logic, Ty Dolla $ign|nu\nt43|Hotel California - 2013 Remaster|Eagles|nu\nt44|Sweater Weather|The Neighbourhood|nu\nt45|Stan|Eminem, Dido|nu\nt46|Fortunate Son|Creedence Clearwater Revival|nu\nt47|good 4 u|Olivia Rodrigo|nu\nt48|Sunny|Bobby Hebb|nu\nt49|Here Comes The Sun - Remastered 2009|The Beatles|nu\nt50|Fuck You|CeeLo Green|nu\nt51|Return To Me|Jeremy Zuckerman|nu\nt52|Renegades|X Ambassadors|nu\nt53|Dai Dai|Shakira, Burna Boy|nu\nt54|Formidable|Stromae|nu|1x recent\nt55|Demons|Imagine Dragons|nu|2x recent\nt56|Lose Yourself|Eminem|nu|2x recent\nt57|My House|Flo Rida|nu|1x recent\nt58|Till I Collapse|Eminem, Nate Dogg|nu|1x recent\nt59|Ordinary|Alex Warren|nu|1x recent\nt60|Waiting For Love|Avicii|nu|1x recent\nt61|GOODBYE YESTERDAY|ELEVATION RHYTHM, Gracie Binion|nu\nt62|Over & Over|ELEVATION RHYTHM|nu\nt63|RUNNING HOME (PSALM 51)|LOST & FOUND|nu\nt64|Great Are You Lord - Live|All Sons & Daughters, David Leonard|ouder\nt65|Still Waters (Psalm 23)|Leanna Crawford|ouder\nt66|REGARDE !|Monroe, Violin Phonix|ouder\nt67|NO BATIDÃO|ZXKAI, slxughter|ouder\nt68|My System|FELICIA|ouder\nt69|HEAVENLY JUMPSTYLE|TWXNY, Sxilwix, INNXCENCE|ouder\nt70|Gabriela|KATSEYE|ouder\nt71|Espresso|Sabrina Carpenter|ouder\nt72|Revelation Song|Kari Jobe Carnes|ouder\nt73|Way Maker - Live|Leeland|ouder\nt74|This I Believe (The Creed) - Live|Newsong|ouder\nt75|A Thousand Hallelujahs - Live|Brooke Ligertwood|ouder\nt76|We Believe|Newsboys|ouder\nt77|Here's My Heart|I AM THEY|ouder\nt78|No Longer Slaves|Bethel Music, Jonathan David Helser, Melissa Helser|ouder\nt79|This Is Amazing Grace|Phil Wickham|ouder\nt80|Run To The Father|Cody Carnes|ouder\nt81|Our God|Chris Tomlin|ouder\nt82|Start Over (feat. NF)|FLAME, NF|ouder\nt83|Raise a Hallelujah (Live)|Bethel Music, Jonathan David Helser, Melissa Helser|ouder\nt84|I Thank God (feat. Dante Bowe, Maryanne Joshua George & Aaron Moses)|Maverick City Music, UPPERROOM, Housefires, Dante Bowe, Maryanne J. George, Aaron Moses|ouder\nt85|I Speak Jesus|Here Be Lions, Darlene Zschech|ouder\nt86|Good Good Father|Chris Tomlin|ouder\nt87|T.N.T.|AC/DC|ouder\nt88|Surfin' U.S.A.|The Beach Boys|ouder\nt89|Cold Heart - PNAU Remix|Elton John, Dua Lipa, PNAU|ouder\nt90|Paradise by the Dashboard Light - Radio Edit|Meat Loaf|ouder\nt91|I’m So Sorry|Imagine Dragons|ouder\nt92|Check It Out|Oh The Larceny|ouder\nt93|STAY (with Justin Bieber)|The Kid LAROI, Justin Bieber|ouder\nt94|No Money|Galantis|ouder\nt95|I Ain't Worried|OneRepublic|ouder\nt96|Don't Worry (with Ray Dalton) - Radio Edit|Madcon, Ray Dalton|ouder\nt97|Hotel Walls|Smith & Thell|ouder\nt98|Dernière danse|Indila|ouder\nt99|My Type|Saint Motel|ouder\nt100|Sugar (feat. Francesco Yates)|Robin Schulz, Francesco Yates|ouder\nt101|Everybody Talks|Neon Trees|ouder\nt102|Sucker|Jonas Brothers|ouder\nt103|Heat Waves|Glass Animals|ouder\nt104|Love Me Again|John Newman|ouder\nt105|Rather Be (feat. Jess Glynne)|Clean Bandit, Jess Glynne|ouder\nt106|Hymn for the Weekend|Coldplay|ouder\nt107|World's Smallest Violin|AJR|ouder\nt108|Proud Mary|Creedence Clearwater Revival|ouder\nt109|If I Can't Have You|Shawn Mendes|ouder\nt110|Shotgun|George Ezra|ouder\nt111|American Pie|Don McLean|ouder\nt112|Ho Hey|The Lumineers|ouder\nt113|In My Blood|Shawn Mendes|ouder\nt114|Without You (feat. Sandro Cavazza)|Avicii, Sandro Cavazza|ouder\nt115|Mercy|Shawn Mendes|ouder\nt116|Me And My Broken Heart|Rixton|ouder\nt117|Blood // Water|grandson|ouder\nt118|Gimme! Gimme! Gimme! (A Man After Midnight)|ABBA|ouder\nt119|Little Lion Man|Mumford & Sons|ouder\nt120|Bones|Imagine Dragons|ouder\nt121|Hate Myself|NF|ouder\nt122|Cooler Than Me - Single Mix|Mike Posner, Gigamesh|ouder\nt123|HAPPY|NF|ouder\nt124|Troublemaker (feat. Flo Rida)|Olly Murs, Flo Rida|ouder\nt125|Up Around The Bend|Creedence Clearwater Revival|ouder\nt126|Change|NF|ouder\nt127|Fireflies|Owl City|ouder\nt128|Feel This Moment (feat. Christina Aguilera)|Pitbull, Christina Aguilera|ouder\nt129|Another One Bites The Dust - Remastered 2011|Queen|ouder\nt130|Mansion|NF, Fleurie|ouder\nt131|Electric Love|BØRNS|ouder\nt132|All I Have|NF|ouder\nt133|Good Feeling|Flo Rida|ouder\nt134|The Search|NF|ouder\nt135|Feel It Still|Portugal. The Man|ouder\nt136|505|Arctic Monkeys|ouder\nt137|Feel So Close - Radio Edit|Calvin Harris|ouder\nt138|Ophelia|The Lumineers|ouder\nt139|A Sky Full of Stars|Coldplay|ouder\nt140|As It Was|Harry Styles|ouder\nt141|Time of Our Lives|Pitbull, Ne-Yo|ouder\nt142|House of Memories|Panic! At The Disco|ouder\nt143|Am I Wrong|Nico & Vinz|ouder\nt144|Happy - From \"Despicable Me 2\"|Pharrell Williams|ouder\nt145|Without Me|Eminem|ouder\nt146|I Wanna Be Yours|Arctic Monkeys|ouder\nt147|Down On The Corner|Creedence Clearwater Revival|ouder\nt148|Travelin' Band|Creedence Clearwater Revival|ouder\nt149|Paralyzed|NF|ouder\nt150|Lookin' Out My Back Door|Creedence Clearwater Revival|ouder\nt151|Bad Moon Rising|Creedence Clearwater Revival|ouder\nt152|Happier|Marshmello, Bastille|ouder\nt153|Bad Liar|Imagine Dragons|ouder\nt154|Treat You Better|Shawn Mendes|ouder\nt155|Best Day Of My Life|American Authors|ouder\nt156|Yellow|Coldplay|ouder\nt157|The Last Of The Real Ones|Fall Out Boy|ouder\nt158|Maps|Maroon 5|ouder\nt159|Safe And Sound|Capital Cities|ouder\nt160|Stitches|Shawn Mendes|ouder\nt161|Locked out of Heaven|Bruno Mars|ouder\nt162|There's Nothing Holdin' Me Back|Shawn Mendes|ouder\nt163|Hey Ya!|Outkast|ouder\nt164|I Found|Amber Run|ouder\nt165|In the End|Linkin Park|ouder\nt166|Love Runs Out|OneRepublic|ouder\nt167|Home|Edward Sharpe & The Magnetic Zeros|ouder\nt168|More Than You Know|Axwell /\\ Ingrosso, Axwell, Sebastian Ingrosso|ouder\nt169|Holding Out for a Hero - From \"Footloose\" Soundtrack|Bonnie Tyler|ouder\nt170|My Ordinary Life|The Living Tombstone|ouder\nt171|I GUESS I'M IN LOVE|Clinton Kane|ouder\nt172|Fat Bottomed Girls - 2011 Remaster|Queen|ouder\nt173|Blame It on Me|George Ezra|ouder\nt174|Dirty Deeds Done Dirt Cheap|AC/DC|ouder\nt175|Hold On|Chord Overstreet|ouder\nt176|Wanted Dead Or Alive|Bon Jovi|ouder\nt177|Smooth (feat. Rob Thomas)|Santana, Rob Thomas|ouder\nt178|Glitter & Gold|Barns Courtney|ouder\nt179|Bad Romance|Lady Gaga|ouder\nt180|In the Summertime|Mungo Jerry|ouder\nt181|Break Your Heart|Taio Cruz, Ludacris|ouder\nt182|The Night We Met|Lord Huron|ouder\nt183|Mambo No. 5 (a Little Bit of...)|Lou Bega|ouder\nt184|Hit the Road Jack|Ray Charles|ouder\nt185|Dancing in the Moonlight|Toploader|ouder\nt186|It's a Long Way to the Top (If You Wanna Rock 'N' Roll)|AC/DC|ouder\nt187|Somebody To Love - Remastered 2011|Queen|ouder\nt188|Viva La Vida|Coldplay|ouder\nt189|My Songs Know What You Did In The Dark (Light Em Up)|Fall Out Boy|ouder\nt190|Hold My Girl|George Ezra|ouder\nt191|U Can't Touch This|MC Hammer|ouder\nt192|Accidentally In Love - From \"Shrek 2\" Soundtrack|Counting Crows|ouder\nt193|Paradise|Coldplay|ouder\nt194|Things We Lost In The Fire|Bastille|ouder\nt195|What A Wonderful World|Louis Armstrong|ouder\nt196|Blue (Da Ba Dee) - Gabry Ponte Ice Pop Radio|Eiffel 65, Gabry Ponte|ouder\nt197|Take Me To Church|Hozier|ouder\nt198|Heathens|Twenty One Pilots|ouder\nt199|Power Over Me|Dermot Kennedy|ouder\nt200|Classic|MKTO|ouder\nt201|Build Me Up Buttercup|The Foundations|ouder\nt202|Honey, I'm Good.|Andy Grammer|ouder\nt203|Unstoppable|The Score|ouder\nt204|Seven Nation Army|The White Stripes|ouder\nt205|Black Betty|Ram Jam|ouder\nt206|It's My Life|Bon Jovi|ouder\nt207|Budapest|George Ezra|ouder\nt208|Geronimo|Sheppard|ouder\nt209|Don't Bring Me Down|Electric Light Orchestra|ouder\nt210|For Those About to Rock (We Salute You)|AC/DC|ouder\nt211|Let's Groove|Earth, Wind & Fire|ouder\nt212|Forget You|CeeLo Green|ouder\nt213|Hall of Fame (feat. will.i.am)|The Script, will.i.am|ouder\nt214|You Shook Me All Night Long|AC/DC|ouder\nt215|Kung Fu Fighting|Carl Douglas|ouder\nt216|Wrecked|Imagine Dragons|ouder\nt217|Do I Wanna Know?|Arctic Monkeys|ouder\nt218|Chandelier|Sia|ouder\nt219|Whatever It Takes|Imagine Dragons|ouder\nt220|Natural|Imagine Dragons|ouder\nt221|Ride|Twenty One Pilots|ouder\nt222|Way down We Go|KALEO|ouder\nt223|Riptide|Vance Joy|ouder",
+ "model": "sonnet"
+}
