@@ -1,0 +1,178 @@
+{
+ "id": "mx4o8qha-hinhu",
+ "finishedAt": "2026-12-01T12:27:20.177Z",
+ "durationMs": 15601,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Country, clubhits en rap",
+  "note": "Je hoort meer van wat je helemaal uitluisterde: country van Wallen, clubhits zoals Flo Rida en Guetta, Eminem en Franse pop, met een paar nieuwe nummers ertussen.",
+  "items": [
+   {
+    "ref": "t5",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t44",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Thinkin' Bout Me",
+    "artist": "Morgan Wallen",
+    "style": "Country",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t39",
+    "title": "",
+    "artist": "",
+    "style": "Hiphop",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t134",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Tourner dans le vide",
+    "artist": "Indila",
+    "style": "Franse pop",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t122",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t49",
+    "title": "",
+    "artist": "",
+    "style": "Franse pop",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "I Gotta Feeling",
+    "artist": "Black Eyed Peas",
+    "style": "Dance",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Fast Car",
+    "artist": "Luke Combs",
+    "style": "Country",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t52",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t35",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Mockingbird",
+    "artist": "Eminem",
+    "style": "Hiphop",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t174",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t1",
+    "title": "",
+    "artist": "",
+    "style": "Hiphop",
+    "new": false,
+    "energy": 3
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t36",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t27",
+    "title": "",
+    "artist": "",
+    "style": "Dance",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Papaoutai",
+    "artist": "Stromae",
+    "style": "Franse pop",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Chasin' You",
+    "artist": "Morgan Wallen",
+    "style": "Country",
+    "new": true,
+    "energy": 2
+   }
+  ]
+ },
+ "costUsd": 0.156328,
+ "model": "opus"
+}
