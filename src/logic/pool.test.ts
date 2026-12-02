@@ -147,7 +147,7 @@ test('buildRequest: patronen naar Claude, per vibe-groep (minder, weg, test, sti
 });
 
 // ---------- eigen luistergeschiedenis ----------
-import { heardKeys, ownHeard, planTracks, withOwnHistory } from './pool.ts';
+import { archivePlays, heardKeys, ownHeard, planTracks, withOwnHistory } from './pool.ts';
 import type { Play, Plan } from './types.ts';
 
 const DAY = 86400000;
@@ -231,7 +231,7 @@ test('verzoek: pool-regel toont heard, en planTracks pakt nummers uit eerdere vo
   assert.deepEqual(planTracks([plan]).map((x) => x.id), ['x', 'z']);
 });
 
-test('poolForClaude: oudere nummers rouleren per dag, wat je onlangs hoorde gaat voor maar laat ruimte', () => {
+test('poolForClaude: de vaakst gehoorde oudere nummers altijd, de rest rouleert per dag', () => {
   const ctx = (now: number) => ({ rules: DEFAULT_RULES, vibe: parseVibe('Standaard', DEFAULT_RULES), signals: { resting: {}, notNow: {}, patterns: [], disliked: [] }, now });
   const saved = Array.from({ length: 300 }, (_, i) => ({ ...t(`s${i}`, `Saved ${i}`, `A${i}`), tier: 'ouder' as const, plays: 0, src: 'saved' as const }));
   const day0 = poolForClaude(saved, ctx(NOW)).map((r) => r.track.id);
@@ -239,13 +239,39 @@ test('poolForClaude: oudere nummers rouleren per dag, wat je onlangs hoorde gaat
   assert.equal(day0.length, 160);
   assert.notDeepEqual(day0, day1, 'elke dag andere oude nummers');
   assert.equal(new Set([...day0, ...day1]).size, 300, 'in twee dagen kwam alles een keer langs');
-  const heardOld = Array.from({ length: 150 }, (_, i) => ({ ...t(`h${i}`, `Heard ${i}`, `B${i}`), tier: 'ouder' as const, plays: 0, heard: 1, src: 'eigen' as const }));
-  const mixed = poolForClaude([...heardOld, ...saved], ctx(NOW)).map((r) => r.track.id);
-  assert.equal(mixed.filter((id) => id.startsWith('h')).length, 100, 'onlangs gehoord: hooguit 100');
-  assert.equal(mixed.filter((id) => id.startsWith('s')).length, 60, 'altijd ruimte voor oude favorieten');
+  // 150 oude nummers uit je eigen geschiedenis: h0 het vaakst gehoord (150x), h149 1x.
+  const heardOld = Array.from({ length: 150 }, (_, i) => ({ ...t(`h${i}`, `Heard ${i}`, `B${i}`), tier: 'ouder' as const, plays: 0, heard: 150 - i, src: 'eigen' as const }));
+  const days = [0, 1, 2, 3].map((d) => poolForClaude([...saved, ...heardOld], ctx(NOW + d * DAY)).map((r) => r.track.id));
+  for (const ids of days) {
+    assert.equal(ids.length, 160);
+    for (let i = 0; i < 60; i++) assert.ok(ids.includes(`h${i}`), 'de 60 vaakst gehoorde staan er altijd in');
+  }
+  assert.equal(new Set(days.flat()).size, 450, 'in vier dagen kwam elk oud nummer langs');
 });
 
 test('heardKeys: minstens half gehoord telt ook als bekend', () => {
   const keys = heardKeys([], [{ ...pl('h', 'Half Heard', 'X', NOW, 'skip'), listenedMs: 120_000 }]);
   assert.ok(keys.has('half heard|x'));
+});
+
+test('langetermijngeheugen: telt helemaal gehoorde nummers een jaar lang, en die komen terug in de pool', () => {
+  const jan = NOW - 300 * DAY;
+  let archive = archivePlays({}, [pl('w1', 'Wake Me Up', 'Avicii', jan, 'full'), pl('w1', 'Wake Me Up', 'Avicii', jan + DAY, 'full'), pl('x', 'Skip', 'Y', jan, 'skip'), pl('g', 'Gratitude', 'Brandon Lake', jan, 'full', 'Worship')], NOW);
+  archive = archivePlays(archive, [pl('w2', 'Wake Me Up - Radio Edit', 'Avicii', jan + 2 * DAY, 'full')], NOW);
+  assert.deepEqual(Object.keys(archive).sort(), ['gratitude|brandon lake', 'wake me up|avicii']);
+  assert.equal(archive['wake me up|avicii'].full, 3);
+  assert.equal(archive['wake me up|avicii'].id, 'w2', 'laatste versie');
+  assert.equal(archive['gratitude|brandon lake'].wfull, 1);
+  // Na een jaar valt het eruit.
+  assert.equal(Object.keys(archivePlays(archive, [], NOW + 70 * DAY)).length, 0);
+  // Plays van de laatste 60 dagen hebben Wake Me Up niet meer, het geheugen wel: oud en vaak gehoord = ouder met heard 3.
+  const own = ownHeard([], { worship: false, archive });
+  assert.deepEqual(own.map((o) => [o.track.id, o.full]), [['w2', 3]]);
+  const pool = withOwnHistory([], own, NOW);
+  assert.deepEqual(pool.map((p) => [p.id, p.tier, p.heard]), [['w2', 'ouder', 3]]);
+  assert.ok(heardKeys([], [], archive).has('wake me up|avicii'), 'nooit meer NIEUW');
+  // Recente plays en geheugen samen: het hoogste getal geldt, niet dubbel geteld.
+  const both = ownHeard([pl('w2', 'Wake Me Up', 'Avicii', NOW - DAY, 'full')], { worship: false, archive: archivePlays(archive, [pl('w2', 'Wake Me Up', 'Avicii', NOW - DAY, 'full')], NOW) });
+  assert.equal(both[0].full, 4);
+  assert.equal(withOwnHistory([], both, NOW)[0].tier, 'nu');
 });

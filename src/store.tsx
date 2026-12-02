@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEFAULT_RULES } from './logic/rules';
 import { EMPTY_LEARNED, ingest, prunePlays, tagPlays, type OpenSeg, type RawEvent } from './logic/learning';
 import { sameVerdicts } from './logic/patterns';
-import type { DjResponse } from './logic/pool';
+import { archivePlays, type DjResponse } from './logic/pool';
 import type { Learned, Plan, Rules, Signals, Track } from './logic/types';
 import type { LiveState } from './logic/live';
 import { signalsFor, type History } from './services/dj';
@@ -58,6 +58,8 @@ const EMPTY: AppState = {
 };
 
 const KEY = 'fdj-state-v1';
+/** Langetermijngeheugen (wat je helemaal afluisterde, een jaar) apart, zodat de hoofdwaarde niet te groot wordt. */
+const ARCHIVE_KEY = 'fdj-heard-v1';
 
 type Ctx = {
   state: AppState;
@@ -99,18 +101,41 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [loaded, setLoaded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Lezen mislukt (bv. te groot of kapot)? Dan niets terugschrijven, anders zou een lege app je opgeslagen gegevens overschrijven.
+  const loadFailed = useRef(false);
+  const savedArchive = useRef<Learned['archive']>(undefined);
+
   useEffect(() => {
-    AsyncStorage.getItem(KEY)
-      .then((raw) => setState(merge(raw ? JSON.parse(raw) : null)))
-      .catch(() => setState(EMPTY))
+    Promise.all([AsyncStorage.getItem(KEY), AsyncStorage.getItem(ARCHIVE_KEY).catch(() => null)])
+      .then(([raw, rawArchive]) => {
+        const st = merge(raw ? JSON.parse(raw) : null);
+        let archive: Learned['archive'];
+        try {
+          archive = rawArchive ? JSON.parse(rawArchive) : st.learned.archive;
+        } catch {
+          archive = st.learned.archive;
+        }
+        savedArchive.current = rawArchive ? archive : undefined;
+        setState({ ...st, learned: { ...st.learned, archive } });
+      })
+      .catch(() => {
+        loadFailed.current = true;
+        setState(EMPTY);
+      })
       .finally(() => setLoaded(true));
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || loadFailed.current) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => undefined);
+      // Het langetermijngeheugen staat apart (een Android-opslagwaarde mag niet te groot worden) en wordt alleen bij een wijziging geschreven.
+      const { archive, ...learned } = state.learned;
+      AsyncStorage.setItem(KEY, JSON.stringify({ ...state, learned })).catch(() => undefined);
+      if (archive && archive !== savedArchive.current) {
+        savedArchive.current = archive;
+        AsyncStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive)).catch(() => undefined);
+      }
     }, 300);
   }, [state, loaded]);
 
@@ -141,7 +166,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const tagged = tagPlays(r.plays, plans, live);
       const meta = { ...s.learned.meta };
       for (const p of tagged) meta[p.id] = { name: p.name, artist: p.artist };
-      let learned = { ...s.learned, meta, plays: prunePlays([...s.learned.plays, ...tagged], Date.now()) };
+      // Langetermijngeheugen: de eerste keer gevuld met de plays van de laatste 60 dagen, daarna steeds de nieuwe erbij.
+      const now = Date.now();
+      const archive = tagged.length || !s.learned.archive ? archivePlays(s.learned.archive ?? archivePlays({}, s.learned.plays, now), tagged, now) : s.learned.archive;
+      let learned = { ...s.learned, meta, archive, plays: prunePlays([...s.learned.plays, ...tagged], now) };
       // Nieuwe oordelen ("weg", "pauze", mislukte test) vastleggen met datum, zodat ze niet verdwijnen als plays worden opgeschoond.
       if (tagged.length) {
         const sig = signalsFor(learned, s.history, Date.now(), s.rules.blockedArtists);

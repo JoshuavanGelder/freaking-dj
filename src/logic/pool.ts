@@ -1,5 +1,5 @@
 // De kandidaten uit je luistergeschiedenis en het verzoek dat naar Claude gaat.
-import type { Learned, Plan, PlanItem, Play, PoolTrack, Rules, Signals, Track, VibeInfo } from './types.ts';
+import type { HeardEntry, Learned, Plan, PlanItem, Play, PoolTrack, Rules, Signals, Track, VibeInfo } from './types.ts';
 import { norm, normTitle, songKey } from './text.ts';
 import { FRESH_START, rejectReason, type EnforceContext } from './rules.ts';
 import { PROFILE_NOTES, newEveryFor, profileOf, sameVibe, type VibeStat } from './profiles.ts';
@@ -55,12 +55,38 @@ export const OWN_NU_DAYS = 30;
 
 export type OwnHeard = { track: Track; full: number; skips: number; lastFull: number };
 
+/** Langetermijngeheugen: zo lang en zoveel nummers. */
+export const ARCHIVE_DAYS = 365;
+export const ARCHIVE_MAX = 3000;
+
+/** Telt helemaal afgeluisterde plays bij in het langetermijngeheugen (puur). Ouder dan een jaar valt eruit; hooguit 3000, recentste eerst. */
+export function archivePlays(archive: Record<string, HeardEntry>, plays: Play[], now: number): Record<string, HeardEntry> {
+  const out: Record<string, HeardEntry> = { ...archive };
+  for (const p of plays) {
+    if (p.outcome !== 'full') continue;
+    const k = songKey(p.name, [primaryArtist(p.artist)]);
+    const e = out[k] ?? { id: p.id, name: p.name, artist: p.artist, full: 0, wfull: 0, last: 0 };
+    const worship = profileOf(p.vibe) === 'worship';
+    out[k] = {
+      ...e,
+      ...(p.start >= e.last ? { id: p.id, name: p.name, artist: p.artist, last: p.start } : {}),
+      full: e.full + (worship ? 0 : 1),
+      wfull: e.wfull + (worship ? 1 : 0),
+    };
+  }
+  const keep = Object.entries(out)
+    .filter(([, e]) => now - e.last < ARCHIVE_DAYS * DAY_MS)
+    .sort((a, b) => b[1].last - a[1].last)
+    .slice(0, ARCHIVE_MAX);
+  return Object.fromEntries(keep);
+}
+
 /**
- * Nummers die je de laatste 60 dagen minstens één keer helemaal hoorde (alle versies samen), meest gehoord eerst.
- * Worship-vibe: alleen wat je bij worship hoorde; anders alles behalve worship-sessies.
+ * Nummers die je minstens één keer helemaal hoorde (alle versies samen), meest gehoord eerst: de plays van de laatste 60 dagen
+ * plus het langetermijngeheugen (een jaar). Worship-vibe: alleen wat je bij worship hoorde; anders alles behalve worship-sessies.
  * `knownTracks` (uit eerdere voorstellen) geeft hoes en alle artiesten; anders bouwen we het nummer uit de play.
  */
-export function ownHeard(plays: Play[], opts: { worship: boolean; knownTracks?: Track[] }): OwnHeard[] {
+export function ownHeard(plays: Play[], opts: { worship: boolean; knownTracks?: Track[]; archive?: Record<string, HeardEntry> }): OwnHeard[] {
   const byId = new Map<string, Track>();
   const byKey = new Map<string, Track>();
   for (const t of opts.knownTracks ?? []) {
@@ -68,23 +94,33 @@ export function ownHeard(plays: Play[], opts: { worship: boolean; knownTracks?: 
     const k = songKey(t.name, t.artists);
     if (!byKey.has(k) || (!byKey.get(k)!.image && t.image)) byKey.set(k, t);
   }
-  const per = new Map<string, { last: Play; full: number; skips: number; lastFull: number }>();
+  type Acc = { id: string; name: string; artist: string; at: number; full: number; skips: number; lastFull: number; lengthMs: number };
+  const per = new Map<string, Acc>();
   for (const p of plays) {
     if ((profileOf(p.vibe) === 'worship') !== opts.worship) continue;
     const k = songKey(p.name, [primaryArtist(p.artist)]);
-    const s = per.get(k) ?? { last: p, full: 0, skips: 0, lastFull: 0 };
-    if (p.start >= s.last.start) s.last = p;
+    const s = per.get(k) ?? { id: p.id, name: p.name, artist: p.artist, at: p.start, full: 0, skips: 0, lastFull: 0, lengthMs: p.lengthMs };
+    if (p.start >= s.at) Object.assign(s, { id: p.id, name: p.name, artist: p.artist, at: p.start, lengthMs: p.lengthMs });
     if (p.outcome === 'full') {
       s.full++;
       s.lastFull = Math.max(s.lastFull, p.start);
     } else s.skips++;
     per.set(k, s);
   }
+  // Langetermijngeheugen: telt alles sinds het begon (ook deze 60 dagen), dus het hoogste getal geldt.
+  for (const [k, e] of Object.entries(opts.archive ?? {})) {
+    const n = opts.worship ? e.wfull : e.full;
+    if (!n) continue;
+    const s = per.get(k);
+    if (s) {
+      s.full = Math.max(s.full, n);
+      s.lastFull = Math.max(s.lastFull, s.full ? e.last : 0);
+    } else per.set(k, { id: e.id, name: e.name, artist: e.artist, at: e.last, full: n, skips: 0, lastFull: e.last, lengthMs: 0 });
+  }
   const out: OwnHeard[] = [];
   for (const [k, s] of per) {
     if (!s.full) continue;
-    const p = s.last;
-    const track = byId.get(p.id) ?? byKey.get(k) ?? { id: p.id, name: p.name, artists: p.artist.split(/,\s*/).filter(Boolean), durationMs: p.lengthMs };
+    const track = byId.get(s.id) ?? byKey.get(k) ?? { id: s.id, name: s.name, artists: s.artist.split(/,\s*/).filter(Boolean), durationMs: s.lengthMs };
     out.push({ track, full: s.full, skips: s.skips, lastFull: s.lastFull });
   }
   return out.sort((a, b) => b.full - a.full || b.lastFull - a.lastFull);
@@ -131,9 +167,9 @@ export function withOwnHistory(pool: PoolTrack[], own: OwnHeard[], now: number):
   return [...spotifyNu, ...ownNu.map((x) => x.t), ...older];
 }
 
-/** Alles wat je kent (pool, eigen geschiedenis, alles wat je helemaal of minstens half hoorde): zo'n nummer is nooit NIEUW. */
-export function heardKeys(pool: PoolTrack[], plays: Play[]): Set<string> {
-  const keys = new Set(pool.map((t) => songKey(t.name, t.artists)));
+/** Alles wat je kent (pool, langetermijngeheugen, alles wat je helemaal of minstens half hoorde): zo'n nummer is nooit NIEUW. */
+export function heardKeys(pool: PoolTrack[], plays: Play[], archive: Record<string, HeardEntry> = {}): Set<string> {
+  const keys = new Set([...pool.map((t) => songKey(t.name, t.artists)), ...Object.keys(archive)]);
   for (const p of plays) {
     if (p.outcome === 'full' || (p.lengthMs > 0 && p.listenedMs >= p.lengthMs / 2)) keys.add(songKey(p.name, [primaryArtist(p.artist)]));
   }
@@ -152,36 +188,37 @@ export function plainTrack(t: Track & Partial<PoolTrack>): Track {
 
 export type ClaudeRef = { ref: string; track: PoolTrack };
 
-/** Zoveel plekken bij de oudere nummers blijven altijd voor opgeslagen/oude toplijst-nummers (niet alleen wat je onlangs hoorde). */
-export const OUDER_SPOTIFY_MIN = 60;
+/** Zoveel oudere nummers die je het vaakst helemaal hoorde staan er altijd in; de rest van de 160 plekken rouleert per dag. */
+export const OUDER_TOP_HEARD = 60;
 
 /**
  * Pool voor Claude: alleen wat mag, met korte verwijzingen (t1, t2 ...), zodat Claude geen id's hoeft te verzinnen.
- * Oudere nummers: eerst wat je de laatste 2 maanden echt afluisterde (hooguit 100), de rest van de plekken rouleert per dag
- * door je opgeslagen en oude toplijst-nummers, zodat elk oud nummer af en toe in beeld komt.
+ * Oudere nummers: altijd de 60 die je het vaakst helemaal hoorde (ook van maanden geleden); de rest van de plekken rouleert per dag
+ * door alle andere oudere nummers (je eigen geschiedenis, opgeslagen, oude toplijsten), zodat elk oud nummer af en toe in beeld komt.
  */
 export function poolForClaude(pool: PoolTrack[], ctx: EnforceContext, max = { nu: 300, ouder: 160 }): ClaudeRef[] {
   // Nummers die je bij deze vibe al helemaal afluisterde komen eerst (en tellen niet mee voor het maximum).
   const here: PoolTrack[] = [];
   const nu: PoolTrack[] = [];
-  const heardOld: PoolTrack[] = [];
-  const restOld: PoolTrack[] = [];
+  const old: PoolTrack[] = [];
   for (const t of pool) {
     if (rejectReason(t, ctx)) continue;
     if (ctx.proven?.has(t.id)) here.push(t);
     else if (t.tier === 'nu') {
       if (nu.length < max.nu) nu.push(t);
-    } else if (t.heard) heardOld.push(t);
-    else restOld.push(t);
+    } else old.push(t);
   }
-  const keepHeard = heardOld.slice(0, Math.max(0, max.ouder - Math.min(OUDER_SPOTIFY_MIN, restOld.length)));
-  const room = max.ouder - keepHeard.length;
-  let rest = restOld;
-  if (restOld.length > room) {
-    const start = (Math.floor(ctx.now / DAY_MS) * room) % restOld.length;
-    rest = [...restOld.slice(start), ...restOld.slice(0, start)].slice(0, room);
+  const byHeard = old.filter((t) => t.heard).sort((a, b) => (b.heard ?? 0) - (a.heard ?? 0));
+  const top = byHeard.slice(0, Math.min(OUDER_TOP_HEARD, max.ouder));
+  const topSet = new Set(top);
+  const others = old.filter((t) => !topSet.has(t));
+  const room = max.ouder - top.length;
+  let rest = others;
+  if (others.length > room) {
+    const start = (Math.floor(ctx.now / DAY_MS) * room) % others.length;
+    rest = [...others.slice(start), ...others.slice(0, start)].slice(0, room);
   }
-  return [...here, ...nu, ...keepHeard, ...rest].map((track, i) => ({ ref: `t${i + 1}`, track }));
+  return [...here, ...nu, ...top, ...rest].map((track, i) => ({ ref: `t${i + 1}`, track }));
 }
 
 /** Wat de app aan de workflow geeft (wordt als JSON in de repo gezet). */

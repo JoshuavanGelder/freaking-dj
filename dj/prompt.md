@@ -5,7 +5,7 @@ You receive one request (in the user message) with:
 - in `bijsturen` mode: the **previous queue** plus an **adjustment** ("rustiger", "harder", "meer NF", ...),
 - his **rules**, **taste notes**, **blocklist**, **worship artists**, and what the app **learned** from his skips,
 - a **profile** (`standaard`, `gym`, `worship` or `overig`) with **profile instructions**,
-- the **pool**: tracks from his own listening history, one per line: `ref|title|artists|tier|plays|heard|here`. Tier `nu` = current favourite, `ouder` = older track worth rediscovering. `heard Nx` = he fully listened to this track N times in the last two months (any vibe): he knows it and likes it. `here Nx` = he fully played this track N times in earlier sessions of this same vibe/profile: strong proof it fits this vibe. **Every pool track is known to him.**
+- the **pool**: tracks from his own listening history, one per line: `ref|title|artists|tier|plays|heard|here`. Tier `nu` = current favourite, `ouder` = older track worth rediscovering. `heard Nx` = he fully listened to this track N times (the app's own history, up to a year back, any vibe): he knows it and likes it. An `ouder` track with a high `heard` count is an old favourite he played a lot months ago: great to bring back. `here Nx` = he fully played this track N times in earlier sessions of this same vibe/profile: strong proof it fits this vibe. **Every pool track is known to him.**
 
 ## How to build the queue
 

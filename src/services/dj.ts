@@ -22,10 +22,11 @@ export async function fetchHistory(): Promise<History> {
     sp.topTracks('medium_term'),
     sp.topTracks('long_term'),
     sp.recentlyPlayed(),
-    sp.savedTracks(200).catch(() => [] as Track[]),
+    // Tot 500 opgeslagen nummers (ook die van maanden geleden); na de eerste 200 zonder hoes, zodat de opslag klein blijft.
+    sp.savedTracks(500).catch(() => [] as Track[]),
   ]);
   return {
-    pool: buildPool({ topShort, topMedium, topLong, recent, saved }),
+    pool: buildPool({ topShort, topMedium, topLong, recent, saved: saved.map((t, i) => (i < 200 ? t : { id: t.id, name: t.name, artists: t.artists, durationMs: t.durationMs })) }),
     recent: recent.map((r) => ({ id: r.track.id, at: r.playedAt })),
     fetchedAt: Date.now(),
   };
@@ -172,9 +173,9 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
     eurovision: base.eurovision || !!extra?.eurovision,
   };
   const signals = signalsFor(learned, history, now, rules.blockedArtists);
-  // Pool = Spotify-geschiedenis + wat de app je zelf helemaal heeft horen afluisteren (60 dagen), zodat je echt gehoorde
+  // Pool = Spotify-geschiedenis + wat de app je zelf helemaal heeft horen afluisteren (tot een jaar), zodat je echt gehoorde
   // nummers terugkomen en niet meer als "nieuw" worden aangeboden.
-  const pool = withOwnHistory(history.pool, ownHeard(learned.plays, { worship: vibe.profile === 'worship', knownTracks: input.knownTracks }), now);
+  const pool = withOwnHistory(history.pool, ownHeard(learned.plays, { worship: vibe.profile === 'worship', knownTracks: input.knownTracks, archive: learned.archive }), now);
   // Zelf gevraagd: "meer Alex Warren" (in de vibe, de bijsturing of eerder in deze Live DJ-sessie).
   const known = knownArtists(pool, learned.meta);
   const more = [...(input.moreArtists ?? wishArtists(input.adjust ?? '', known).more), ...wishArtists(input.vibeText, known).more].filter(
@@ -285,7 +286,7 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
   const refMap = new Map(refs.map((r) => [r.ref, r.track]));
   const unresolved: string[] = [];
   // Nieuw = nooit eerder gehoord: niet in je geschiedenis (Spotify + app) en nooit helemaal afgeluisterd. Claude's eigen "new" telt niet.
-  const knownKeys = heardKeys(pool, learned.plays);
+  const knownKeys = heardKeys(pool, learned.plays, learned.archive);
   for (const pid of proven) {
     const m = learned.meta[pid];
     if (m) knownKeys.add(songKey(m.name, [m.artist.split(',')[0].trim()]));

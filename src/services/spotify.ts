@@ -230,15 +230,24 @@ export async function recentlyPlayed(): Promise<{ track: Track; playedAt: number
     .filter((x: any) => x.track);
 }
 
+/** Je opgeslagen nummers (nieuwste eerst), tot `max`. De eerste bladzijde zegt hoeveel er zijn; de rest tegelijk ophalen (4 tegelijk). */
 export async function savedTracks(max = 200): Promise<Track[]> {
-  const out: Track[] = [];
-  for (let offset = 0; offset < max; offset += 50) {
-    const r = await sp<any>(`/me/tracks?limit=50&offset=${offset}`);
-    const items = (r?.items ?? []).map((it: any) => toTrack(it.track)).filter(Boolean) as Track[];
-    out.push(...items);
-    if (items.length < 50) break;
-  }
-  return out;
+  const first = await sp<any>(`/me/tracks?limit=50&offset=0`);
+  const page = (r: any) => ((r?.items ?? []).map((it: any) => toTrack(it.track)).filter(Boolean) as Track[]);
+  const out = page(first);
+  const total = Math.min(max, Number(first?.total ?? 0));
+  const offsets: number[] = [];
+  for (let o = 50; o < total; o += 50) offsets.push(o);
+  const pages: Track[][] = new Array(offsets.length).fill([]);
+  let next = 0;
+  const worker = async () => {
+    while (next < offsets.length) {
+      const i = next++;
+      pages[i] = page(await sp<any>(`/me/tracks?limit=50&offset=${offsets[i]}`).catch(() => null));
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return [...out, ...pages.flat()].slice(0, max);
 }
 
 export async function me(): Promise<{ id: string; name: string } | null> {

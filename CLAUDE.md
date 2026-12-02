@@ -110,12 +110,18 @@ en **Worship**; ~5% is iets anders (`overig`, werkt zoals altijd). `profileOf` h
 Klacht: weinig eigen nummers terug en NIEUW bij nummers die hij al vaak hoorde. Oorzaak: de pool kwam alleen uit Spotify (toplijsten,
 laatste 50, opgeslagen; ~70 `nu`), dus wat hij via de DJ afluisterde ontbrak; Claude bood dat steeds als nieuw aan (Believer 41×,
 Wake Me Up 29×) en de app markeerde nieuw alleen als het niet "bewezen bij deze vibe" was.
-- `ownHeard` + `withOwnHistory`: alles wat `learned.plays` (60 d) minstens één keer helemaal hoorde gaat de pool in met `|heard Nx`
-  (worship-sessies alleen bij Worship). Laatste 30 d gehoord = `nu` (ook een Spotify-`ouder`-nummer), anders `ouder`; meest gehoord eerst.
-  Hoes/artiesten uit eerdere voorstellen (`planTracks`); ontbreekt de hoes, dan haalt `fetchCovers` hem op (`sp.track`, max 40).
-  `poolForClaude` max `nu` 300; `ouder` 160: eerst onlangs gehoord (max 100, `OUDER_SPOTIFY_MIN` 60 plekken blijven over), de rest
-  rouleert per dag door opgeslagen/oude toplijst-nummers, zodat ook niet-favorieten af en toe langskomen.
-- NIEUW (`isNew`) = niet in de pool en nooit helemaal of minstens half gehoord (`heardKeys`), ongeacht Claude's `new`.
+- `ownHeard` + `withOwnHistory`: alles wat `learned.plays` (60 d) of het **langetermijngeheugen** (`learned.archive`, een jaar) minstens
+  één keer helemaal hoorde gaat de pool in met `|heard Nx` (worship-sessies alleen bij Worship). Laatste 30 d gehoord = `nu` (ook een
+  Spotify-`ouder`-nummer), anders `ouder`; meest gehoord eerst. Hoes/artiesten uit eerdere voorstellen (`planTracks`); ontbreekt de hoes,
+  dan haalt `fetchCovers` hem op (`sp.track`, max 40).
+- **Langetermijngeheugen** (`archivePlays`, `HeardEntry`): per songKey hoe vaak helemaal gehoord (buiten/bij worship) en wanneer laatst;
+  `store.addEvents` telt nieuwe plays erbij (eerste keer gevuld uit de 60 d plays), > 365 d eruit, max 3000. **Apart opgeslagen**
+  (AsyncStorage `fdj-heard-v1`, alleen bij wijziging): één Android-waarde mag niet boven ~2 MB (CursorWindow) en de hoofdwaarde is al
+  ~1,4 MB. Mislukt het lezen bij het opstarten, dan schrijft de app niets terug (anders overschreef een lege app alles).
+- `poolForClaude`: max `nu` 300; `ouder` 160 = altijd de 60 vaakst gehoorde oudere (`OUDER_TOP_HEARD`), de rest rouleert per dag door
+  alle andere oudere nummers (eigen geschiedenis, opgeslagen, oude toplijsten).
+- NIEUW (`isNew`) = niet in de pool of het geheugen en nooit helemaal of minstens half gehoord (`heardKeys`), ongeacht Claude's `new`.
+- Opgeslagen nummers: tot 500 (`savedTracks`, bladzijden tegelijk); na de eerste 200 zonder hoes in `history` (opslag klein houden).
 - `buildPool` zet `src` (top/saved/recent); `topTracks` haalt tot ~99 per periode (tweede bladzijde vanaf offset 49).
 - Patronen: in toplijst/opgeslagen (`establishedKeys`) = bekend nummer, ook met `fromPlanNew`; een oud oordeel met reden "nieuw…"
   op zo'n nummer wordt opgeheven en opnieuw beoordeeld.

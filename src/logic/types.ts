@@ -109,7 +109,15 @@ export type Learned = {
   verdicts?: Record<string, Verdict>;
   /** Laatste keer dat je de melding "Nieuw geleerd" wegtikte (hooguit één per dag). */
   noticeSeenAt?: number;
+  /**
+   * Langetermijngeheugen: elk nummer dat je helemaal afluisterde (songKey -> telling), een jaar lang. `plays` gaat maar 60 dagen terug;
+   * hiermee komen ook nummers van maanden geleden terug in de pool. Apart opgeslagen (eigen AsyncStorage-sleutel).
+   */
+  archive?: Record<string, HeardEntry>;
 };
+
+/** Eén nummer in het langetermijngeheugen. full = helemaal gehoord buiten worship, wfull = bij worship, last = laatste keer. */
+export type HeardEntry = { id: string; name: string; artist: string; full: number; wfull: number; last: number };
 
 /** Leergroep: Gym en Worship apart, al het andere (Standaard en vrije vibes) samen. */
 export type LearnGroup = 'standaard' | 'gym' | 'worship';
