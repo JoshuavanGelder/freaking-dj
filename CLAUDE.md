@@ -113,8 +113,9 @@ Wake Me Up 29×) en de app markeerde nieuw alleen als het niet "bewezen bij deze
 - `ownHeard` + `withOwnHistory`: alles wat `learned.plays` (60 d) minstens één keer helemaal hoorde gaat de pool in met `|heard Nx`
   (worship-sessies alleen bij Worship). Laatste 30 d gehoord = `nu` (ook een Spotify-`ouder`-nummer), anders `ouder`; meest gehoord eerst.
   Hoes/artiesten uit eerdere voorstellen (`planTracks`); ontbreekt de hoes, dan haalt `fetchCovers` hem op (`sp.track`, max 40).
-  `poolForClaude` max `nu` 300.
-- NIEUW (`isNew`) = niet in de pool en nooit helemaal gehoord (`heardKeys`), ongeacht Claude's `new`.
+  `poolForClaude` max `nu` 300; `ouder` 160: eerst onlangs gehoord (max 100, `OUDER_SPOTIFY_MIN` 60 plekken blijven over), de rest
+  rouleert per dag door opgeslagen/oude toplijst-nummers, zodat ook niet-favorieten af en toe langskomen.
+- NIEUW (`isNew`) = niet in de pool en nooit helemaal of minstens half gehoord (`heardKeys`), ongeacht Claude's `new`.
 - `buildPool` zet `src` (top/saved/recent); `topTracks` haalt tot ~99 per periode (tweede bladzijde vanaf offset 49).
 - Patronen: in toplijst/opgeslagen (`establishedKeys`) = bekend nummer, ook met `fromPlanNew`; een oud oordeel met reden "nieuw…"
   op zo'n nummer wordt opgeheven en opnieuw beoordeeld.

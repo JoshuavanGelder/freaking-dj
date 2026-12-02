@@ -230,3 +230,22 @@ test('verzoek: pool-regel toont heard, en planTracks pakt nummers uit eerdere vo
   const plan = { items: [{ track: t('x', 'X', 'Y'), style: 'Pop', isNew: false, energy: 3 }], spares: [{ track: t('z', 'Z', 'Y'), style: 'Pop', isNew: true, energy: 3 }] } as unknown as Plan;
   assert.deepEqual(planTracks([plan]).map((x) => x.id), ['x', 'z']);
 });
+
+test('poolForClaude: oudere nummers rouleren per dag, wat je onlangs hoorde gaat voor maar laat ruimte', () => {
+  const ctx = (now: number) => ({ rules: DEFAULT_RULES, vibe: parseVibe('Standaard', DEFAULT_RULES), signals: { resting: {}, notNow: {}, patterns: [], disliked: [] }, now });
+  const saved = Array.from({ length: 300 }, (_, i) => ({ ...t(`s${i}`, `Saved ${i}`, `A${i}`), tier: 'ouder' as const, plays: 0, src: 'saved' as const }));
+  const day0 = poolForClaude(saved, ctx(NOW)).map((r) => r.track.id);
+  const day1 = poolForClaude(saved, ctx(NOW + DAY)).map((r) => r.track.id);
+  assert.equal(day0.length, 160);
+  assert.notDeepEqual(day0, day1, 'elke dag andere oude nummers');
+  assert.equal(new Set([...day0, ...day1]).size, 300, 'in twee dagen kwam alles een keer langs');
+  const heardOld = Array.from({ length: 150 }, (_, i) => ({ ...t(`h${i}`, `Heard ${i}`, `B${i}`), tier: 'ouder' as const, plays: 0, heard: 1, src: 'eigen' as const }));
+  const mixed = poolForClaude([...heardOld, ...saved], ctx(NOW)).map((r) => r.track.id);
+  assert.equal(mixed.filter((id) => id.startsWith('h')).length, 100, 'onlangs gehoord: hooguit 100');
+  assert.equal(mixed.filter((id) => id.startsWith('s')).length, 60, 'altijd ruimte voor oude favorieten');
+});
+
+test('heardKeys: minstens half gehoord telt ook als bekend', () => {
+  const keys = heardKeys([], [{ ...pl('h', 'Half Heard', 'X', NOW, 'skip'), listenedMs: 120_000 }]);
+  assert.ok(keys.has('half heard|x'));
+});

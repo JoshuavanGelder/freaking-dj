@@ -131,10 +131,12 @@ export function withOwnHistory(pool: PoolTrack[], own: OwnHeard[], now: number):
   return [...spotifyNu, ...ownNu.map((x) => x.t), ...older];
 }
 
-/** Alles wat je kent (pool, eigen geschiedenis, alles wat je ooit helemaal hoorde): zo'n nummer is nooit NIEUW. */
+/** Alles wat je kent (pool, eigen geschiedenis, alles wat je helemaal of minstens half hoorde): zo'n nummer is nooit NIEUW. */
 export function heardKeys(pool: PoolTrack[], plays: Play[]): Set<string> {
   const keys = new Set(pool.map((t) => songKey(t.name, t.artists)));
-  for (const p of plays) if (p.outcome === 'full') keys.add(songKey(p.name, [primaryArtist(p.artist)]));
+  for (const p of plays) {
+    if (p.outcome === 'full' || (p.lengthMs > 0 && p.listenedMs >= p.lengthMs / 2)) keys.add(songKey(p.name, [primaryArtist(p.artist)]));
+  }
   return keys;
 }
 
@@ -150,19 +152,36 @@ export function plainTrack(t: Track & Partial<PoolTrack>): Track {
 
 export type ClaudeRef = { ref: string; track: PoolTrack };
 
-/** Pool voor Claude: alleen wat mag, met korte verwijzingen (t1, t2 ...), zodat Claude geen id's hoeft te verzinnen. */
+/** Zoveel plekken bij de oudere nummers blijven altijd voor opgeslagen/oude toplijst-nummers (niet alleen wat je onlangs hoorde). */
+export const OUDER_SPOTIFY_MIN = 60;
+
+/**
+ * Pool voor Claude: alleen wat mag, met korte verwijzingen (t1, t2 ...), zodat Claude geen id's hoeft te verzinnen.
+ * Oudere nummers: eerst wat je de laatste 2 maanden echt afluisterde (hooguit 100), de rest van de plekken rouleert per dag
+ * door je opgeslagen en oude toplijst-nummers, zodat elk oud nummer af en toe in beeld komt.
+ */
 export function poolForClaude(pool: PoolTrack[], ctx: EnforceContext, max = { nu: 300, ouder: 160 }): ClaudeRef[] {
   // Nummers die je bij deze vibe al helemaal afluisterde komen eerst (en tellen niet mee voor het maximum).
   const here: PoolTrack[] = [];
   const nu: PoolTrack[] = [];
-  const ouder: PoolTrack[] = [];
+  const heardOld: PoolTrack[] = [];
+  const restOld: PoolTrack[] = [];
   for (const t of pool) {
     if (rejectReason(t, ctx)) continue;
     if (ctx.proven?.has(t.id)) here.push(t);
-    else if (t.tier === 'nu' && nu.length < max.nu) nu.push(t);
-    else if (t.tier === 'ouder' && ouder.length < max.ouder) ouder.push(t);
+    else if (t.tier === 'nu') {
+      if (nu.length < max.nu) nu.push(t);
+    } else if (t.heard) heardOld.push(t);
+    else restOld.push(t);
   }
-  return [...here, ...nu, ...ouder].map((track, i) => ({ ref: `t${i + 1}`, track }));
+  const keepHeard = heardOld.slice(0, Math.max(0, max.ouder - Math.min(OUDER_SPOTIFY_MIN, restOld.length)));
+  const room = max.ouder - keepHeard.length;
+  let rest = restOld;
+  if (restOld.length > room) {
+    const start = (Math.floor(ctx.now / DAY_MS) * room) % restOld.length;
+    rest = [...restOld.slice(start), ...restOld.slice(0, start)].slice(0, room);
+  }
+  return [...here, ...nu, ...keepHeard, ...rest].map((track, i) => ({ ref: `t${i + 1}`, track }));
 }
 
 /** Wat de app aan de workflow geeft (wordt als JSON in de repo gezet). */
