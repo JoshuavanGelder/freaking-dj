@@ -99,6 +99,8 @@ export type PatternInput = {
   learned: Learned;
   known: Set<string>;
   knownKeys?: Set<string>;
+  /** In je Spotify-toplijsten of opgeslagen (countKey): echt bekend, ook als het ooit onterecht als "nieuw" werd aangeboden. */
+  establishedKeys?: Set<string>;
   recentPlays?: { id: string; at: number }[];
   blockedArtists?: string[];
   now: number;
@@ -206,6 +208,7 @@ export function evaluatePatterns(x: PatternInput): { patterns: Pattern[]; verdic
   const knownBefore = (key: string, ids: string[], skips: Ev[], evs: Ev[]): boolean => {
     const t1 = skips[0]?.p.start ?? 0;
     if (evs.some((e) => e.full && e.p.start < t1)) return true; // al eens helemaal gehoord
+    if (x.establishedKeys?.has(key)) return true; // in je toplijsten/opgeslagen: een "nieuw"-label van de app was dan fout
     const inHistory = ids.some((id) => x.known.has(id)) || !!x.knownKeys?.has(key);
     return inHistory && !skips.some((e) => e.p.fromPlanNew);
   };
@@ -271,6 +274,12 @@ export function evaluatePatterns(x: PatternInput): { patterns: Pattern[]; verdic
     let from = approvedAt;
     if (v && v.since <= approvedAt) {
       delete verdicts[vk]; // "toch leuk" na het oordeel
+      v = undefined;
+    }
+    // Oordeel met de strenge drempels voor een nieuw nummer, terwijl je het nummer al kende (onterecht NIEUW-label): opnieuw
+    // beoordelen als bekend nummer.
+    if (v && kind === 'song' && v.reason.startsWith('nieuw') && x.establishedKeys?.has(key)) {
+      delete verdicts[vk];
       v = undefined;
     }
     const mine = evs.filter((e) => e.group === group);

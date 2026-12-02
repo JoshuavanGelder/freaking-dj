@@ -9,6 +9,7 @@ import { DjError, fetchHistory, makePlan, type History } from './services/dj';
 import { addToEnd, replaceQueue, PlayerError } from './services/player';
 import { fetchClaudeStatus } from './services/status';
 import { responseHealth, type ClaudeHealth } from './logic/status';
+import { planTracks } from './logic/pool';
 import type { Plan } from './logic/types';
 
 export type Job = { kind: 'dj' | 'queue'; status: string; startedAt: number; vibe?: string };
@@ -168,6 +169,7 @@ export function JobProvider({ children }: { children: React.ReactNode }) {
           repo: { owner: s.settings.owner, repo: s.settings.repo },
           model: s.settings.model,
           favorite: s.favorite,
+          knownTracks: planTracks(s.plans),
           onStatus: (status) => setJob((j) => (j ? { ...j, status } : j)),
           cancel,
         });

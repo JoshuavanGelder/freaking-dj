@@ -2,7 +2,7 @@
 // en de harde regels toepassen.
 import * as sp from './spotify';
 import * as gh from './github';
-import { buildPool, buildRequest, bestMatch, parseAnswer, poolForClaude, type ClaudeItem, type ClaudeRef, type DjResponse } from '../logic/pool';
+import { buildPool, buildRequest, bestMatch, heardKeys, ownHeard, parseAnswer, plainTrack, poolForClaude, withOwnHistory, type ClaudeItem, type ClaudeRef, type DjResponse } from '../logic/pool';
 import { computeSignals, countKey, dislikedKeys, heardRecentlyFor } from '../logic/learning';
 import { enforce, isFavorite, parseVibe, rejectReason, type EnforceContext } from '../logic/rules';
 import { artistTracks, boostWanted, isWanted, knownArtists, wishArtists } from '../logic/wishes';
@@ -35,6 +35,8 @@ export function signalsFor(learned: Learned, history: History | null, now = Date
   return computeSignals(learned, {
     known: new Set((history?.pool ?? []).map((t) => t.id)),
     knownKeys: new Set((history?.pool ?? []).map((t) => countKey(t.name, t.artists[0] ?? ''))),
+    // In je Spotify-toplijsten of opgeslagen: dat ken je echt, ook als de app het ooit (onterecht) als nieuw aanbood.
+    establishedKeys: new Set((history?.pool ?? []).filter((t) => t.src === 'top' || t.src === 'saved').map((t) => countKey(t.name, t.artists[0] ?? ''))),
     recentPlays: history?.recent ?? [],
     blockedArtists,
     now,
@@ -75,6 +77,8 @@ export type DjInput = {
   excludeUsed?: boolean;
   /** Live DJ: "meer Alex Warren" uit deze sessie (al uit je eigen tekst gehaald). Anders leest de app het uit vibe + bijsturing. */
   moreArtists?: string[];
+  /** Nummers uit eerdere voorstellen (met hoes en alle artiesten), voor je eigen geschiedenis in de pool. */
+  knownTracks?: Track[];
 };
 
 export type DjOutput = { plan: Plan; response: DjResponse; favorite: Track | null };
@@ -106,8 +110,7 @@ async function toPlanItems(list: ClaudeItem[], refs: Map<string, PoolTrack>, unr
   list.forEach((it, i) => {
     const known = it.ref ? refs.get(it.ref) : undefined;
     if (known) {
-      const { tier: _t, plays: _p, ...track } = known;
-      slots[i] = { track, style: it.style, isNew: false, energy: it.energy };
+      slots[i] = { track: plainTrack(known), style: it.style, isNew: false, energy: it.energy };
     } else if (it.title && it.artist) {
       toFind.push(i);
     }
@@ -118,7 +121,7 @@ async function toPlanItems(list: ClaudeItem[], refs: Map<string, PoolTrack>, unr
       const i = toFind[next++];
       const it = list[i];
       const track = await resolveNew(it);
-      // Eerder bij deze vibe helemaal gehoord (niet in de pool): dat is niet nieuw voor je.
+      // Al eens helemaal gehoord, of in je geschiedenis (ook als Claude het als nieuw aanbiedt): dat is niet nieuw voor je.
       if (track) slots[i] = { track, style: it.style, isNew: (it.new || !it.ref) && !knownKeys.has(songKey(track.name, track.artists)), energy: it.energy };
       else unresolved.push(`${it.title} – ${it.artist}`);
     }
@@ -126,6 +129,27 @@ async function toPlanItems(list: ClaudeItem[], refs: Map<string, PoolTrack>, unr
   await Promise.all([worker(), worker(), worker(), worker()]);
   return slots.filter((x): x is PlanItem => !!x);
 }
+
+/** Nummers die de app alleen uit je eigen geschiedenis kent hebben geen hoes: die even bij Spotify ophalen (max. 4 tegelijk). */
+async function fetchCovers(items: PlanItem[], onStatus: (text: string) => void): Promise<Map<string, Track>> {
+  const found = new Map<string, Track>();
+  const todo = [...new Set(items.filter((it) => !it.track.image).map((it) => it.track.id))].slice(0, 40);
+  if (!todo.length) return found;
+  onStatus('Hoesjes ophalen');
+  let next = 0;
+  const worker = async () => {
+    while (next < todo.length) {
+      const id = todo[next++];
+      const t = await sp.track(id).catch(() => null);
+      if (t && t.id === id) found.set(id, t);
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return found;
+}
+
+const withCovers = (items: PlanItem[], covers: Map<string, Track>): PlanItem[] =>
+  covers.size ? items.map((it) => (covers.has(it.track.id) ? { ...it, track: covers.get(it.track.id)! } : it)) : items;
 
 /** Vraagt Claude (via GitHub Actions) om een voorstel en maakt er een gecontroleerde wachtrij van. */
 export async function makePlan(input: DjInput): Promise<DjOutput> {
@@ -148,8 +172,11 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
     eurovision: base.eurovision || !!extra?.eurovision,
   };
   const signals = signalsFor(learned, history, now, rules.blockedArtists);
+  // Pool = Spotify-geschiedenis + wat de app je zelf helemaal heeft horen afluisteren (60 dagen), zodat je echt gehoorde
+  // nummers terugkomen en niet meer als "nieuw" worden aangeboden.
+  const pool = withOwnHistory(history.pool, ownHeard(learned.plays, { worship: vibe.profile === 'worship', knownTracks: input.knownTracks }), now);
   // Zelf gevraagd: "meer Alex Warren" (in de vibe, de bijsturing of eerder in deze Live DJ-sessie).
-  const known = knownArtists(history.pool, learned.meta);
+  const known = knownArtists(pool, learned.meta);
   const more = [...(input.moreArtists ?? wishArtists(input.adjust ?? '', known).more), ...wishArtists(input.vibeText, known).more].filter(
     (a, i, all) => all.findIndex((b) => b.toLowerCase() === a.toLowerCase()) === i,
   );
@@ -173,7 +200,7 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
   const heardRecently = input.adjust ? new Set<string>() : heardRecentlyFor(vibe.text, learned.plays, history.recent, now);
   const used = input.excludeUsed ? { ids: new Set(avoid.map((t) => t.id)), keys: new Set(avoid.map((t) => songKey(t.name, t.artists))) } : null;
   const ctx: EnforceContext = { rules, vibe, signals, now, dislikedKeys: dislikedKeys(signals, learned), proven, heardRecently, moreArtists: more, ...(used ? { alreadyQueued: used.ids, alreadyKeys: used.keys } : {}) };
-  const refs: ClaudeRef[] = poolForClaude(history.pool, ctx);
+  const refs: ClaudeRef[] = poolForClaude(pool, ctx);
   const id = newId();
   const request = buildRequest({
     id,
@@ -257,7 +284,12 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
   onStatus('Nummers opzoeken in Spotify');
   const refMap = new Map(refs.map((r) => [r.ref, r.track]));
   const unresolved: string[] = [];
-  const knownKeys = new Set([...proven].map((pid) => learned.meta[pid]).filter(Boolean).map((m) => songKey(m.name, [m.artist.split(',')[0].trim()])));
+  // Nieuw = nooit eerder gehoord: niet in je geschiedenis (Spotify + app) en nooit helemaal afgeluisterd. Claude's eigen "new" telt niet.
+  const knownKeys = heardKeys(pool, learned.plays);
+  for (const pid of proven) {
+    const m = learned.meta[pid];
+    if (m) knownKeys.add(songKey(m.name, [m.artist.split(',')[0].trim()]));
+  }
   const [items, spares, favorite] = await Promise.all([
     toPlanItems(answer.items, refMap, unresolved, knownKeys),
     toPlanItems(answer.spares, refMap, [], knownKeys),
@@ -287,19 +319,21 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
     if (have < Math.ceil(checked.items.length / 2)) {
       onStatus(`Meer ${more.join(' en ')} zoeken`);
       const found = (await Promise.all(more.map((a) => sp.searchTracks(`artist:"${a}"`).catch(() => [] as Track[])))).flat();
-      const poolKeys = new Set(history.pool.map((t) => songKey(t.name, t.artists)));
       const style = [...checked.items, ...checked.spares].find((it) => isWanted(it.track, more))?.style ?? 'Op verzoek';
       extraItems = artistTracks(found, more)
         .filter((t) => !rejectReason(t, { ...ctx, favorite }))
         .map((t) => {
           const k = songKey(t.name, t.artists);
-          return { track: t, style, isNew: !poolKeys.has(k) && !knownKeys.has(k), energy: 4 };
+          return { track: t, style, isNew: !knownKeys.has(k), energy: 4 };
         });
     }
     const boosted = boostWanted(checked.items, checked.spares, extraItems, more);
     checked.items = boosted.items;
     checked.spares = boosted.spares;
   }
+  const covers = await fetchCovers([...checked.items, ...checked.spares], onStatus);
+  checked.items = withCovers(checked.items, covers);
+  checked.spares = withCovers(checked.spares, covers);
   const plan: Plan = {
     id,
     vibe: vibe.text,

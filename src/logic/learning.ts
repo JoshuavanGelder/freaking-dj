@@ -167,6 +167,8 @@ export type SignalInput = {
   known: Set<string>;
   /** Titel+artiest (countKey) uit je luistergeschiedenis: vangt een andere uitgave van een bekend nummer. */
   knownKeys?: Set<string>;
+  /** countKey's uit je Spotify-toplijsten en opgeslagen nummers: die ken je echt, ook als de app ze ooit als nieuw aanbood. */
+  establishedKeys?: Set<string>;
   /** Recent afgespeeld volgens Spotify (ook van je pc): voor "te vaak gedraaid". */
   recentPlays?: { id: string; at: number }[];
   /** Artiesten op de blocklist: daar zoeken we geen patronen meer voor. */
@@ -299,6 +301,7 @@ export function computeSignals(learned: Learned, input: SignalInput): Signals {
     learned,
     known: input.known,
     knownKeys: input.knownKeys,
+    establishedKeys: input.establishedKeys,
     recentPlays: input.recentPlays,
     blockedArtists: input.blockedArtists,
     now,

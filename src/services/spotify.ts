@@ -207,9 +207,20 @@ const tracks = (list: any[]): Track[] => list.map(toTrack).filter((x): x is Trac
 
 // ---------- geschiedenis ----------
 
+/** Je toplijst (Spotify geeft er hooguit ~99: de tweede bladzijde begint op 49). */
 export async function topTracks(range: 'short_term' | 'medium_term' | 'long_term'): Promise<Track[]> {
   const r = await sp<any>(`/me/top/tracks?time_range=${range}&limit=50`);
-  return tracks(r?.items ?? []);
+  const first = tracks(r?.items ?? []);
+  if (first.length < 50) return first;
+  const more = await sp<any>(`/me/top/tracks?time_range=${range}&limit=50&offset=49`).catch(() => null);
+  const seen = new Set(first.map((t) => t.id));
+  return [...first, ...tracks(more?.items ?? []).filter((t) => !seen.has(t.id))];
+}
+
+/** Eén nummer opzoeken op id (voor de hoes van nummers die de app alleen uit je eigen geschiedenis kent). */
+export async function track(id: string): Promise<Track | null> {
+  const r = await sp<any>(`/tracks/${encodeURIComponent(id)}`);
+  return toTrack(r);
 }
 
 export async function recentlyPlayed(): Promise<{ track: Track; playedAt: number }[]> {

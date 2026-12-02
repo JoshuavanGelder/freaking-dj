@@ -9,8 +9,12 @@ export type Track = {
   image?: string; // albumhoes (klein)
 };
 
-/** Uit de luistergeschiedenis: 'nu' = huidige favoriet, 'ouder' = om te herontdekken. */
-export type PoolTrack = Track & { tier: 'nu' | 'ouder'; plays: number };
+/**
+ * Uit de luistergeschiedenis: 'nu' = huidige favoriet, 'ouder' = om te herontdekken.
+ * `heard` = zo vaak helemaal gehoord volgens de app zelf (laatste 60 dagen, alle vibes).
+ * `src` = waar het vandaan komt: Spotify-toplijsten, opgeslagen nummers, alleen Spotify's laatste 50, of alleen de app zelf.
+ */
+export type PoolTrack = Track & { tier: 'nu' | 'ouder'; plays: number; heard?: number; src?: 'top' | 'saved' | 'recent' | 'eigen' };
 
 /** Eén nummer in een voorstel. */
 export type PlanItem = {

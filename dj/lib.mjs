@@ -49,7 +49,7 @@ export function renderRequest(r) {
     r.previous.forEach((p, i) => lines.push(`${i + 1}. ${p.ref ? `[${p.ref}] ` : ''}${p.title} – ${p.artist} (${p.style}${p.isNew ? ', new' : ''})`));
     lines.push('');
   }
-  lines.push('### Pool (ref|title|artists|tier|plays|here = fully played in this vibe before|heard today = already heard in the last 12 hours|skipped lately = see lessOften/lessArtists|retest = see retest)');
+  lines.push('### Pool (all known to him; ref|title|artists|tier|plays|heard = fully listened N times in the last 2 months|here = fully played in this vibe before|heard today = already heard in the last 12 hours|skipped lately = see lessOften/lessArtists|retest = see retest)');
   lines.push(r.pool || '(empty)');
   return lines.filter((x) => x !== '').join('\n');
 }

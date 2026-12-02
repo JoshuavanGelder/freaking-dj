@@ -13,6 +13,7 @@ import { songKey } from './logic/text';
 import { parseVibe, rejectReason } from './logic/rules';
 import { adjustKind, type AdjustKind } from './logic/adjust';
 import { knownArtists, updateWishes } from './logic/wishes';
+import { planTracks } from './logic/pool';
 import type { Plan, PlanItem, Track } from './logic/types';
 
 type LiveCtx = {
@@ -183,6 +184,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
           repo: { owner: s.settings.owner, repo: s.settings.repo },
           model: s.settings.model,
           favorite: s.favorite,
+          knownTracks: planTracks(s.plans),
           onStatus: () => undefined,
           cancel: { cancelled: false },
           // Toevoegen/weghalen: de rest blijft staan; anders een frisse lijst van 15.

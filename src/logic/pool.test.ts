@@ -145,3 +145,88 @@ test('buildRequest: patronen naar Claude, per vibe-groep (minder, weg, test, sti
   assert.deepEqual(std.learned.avoidArtists, []);
   assert.deepEqual(std.learned.lessStyles, []);
 });
+
+// ---------- eigen luistergeschiedenis ----------
+import { heardKeys, ownHeard, planTracks, withOwnHistory } from './pool.ts';
+import type { Play, Plan } from './types.ts';
+
+const DAY = 86400000;
+const pl = (id: string, name: string, artist: string, start: number, outcome: 'full' | 'skip', vibe?: string): Play => ({
+  id, name, artist, lengthMs: 200_000, start, listenedMs: outcome === 'full' ? 200_000 : 4000, outcome, ...(vibe ? { vibe } : {}),
+});
+
+test('buildPool: bron per nummer (toplijst, opgeslagen, alleen recent)', () => {
+  const pool = buildPool({
+    topShort: [t('a', 'A', 'X')], topMedium: [], topLong: [t('b', 'B', 'Y')],
+    recent: [{ track: t('a', 'A', 'X'), playedAt: NOW }, { track: t('r', 'R', 'Z'), playedAt: NOW }, { track: t('s', 'S', 'Q'), playedAt: NOW }],
+    saved: [t('s', 'S', 'Q')],
+  });
+  assert.deepEqual(pool.map((p) => [p.id, p.src]), [['a', 'top'], ['r', 'recent'], ['s', 'saved'], ['b', 'top']]);
+});
+
+test('ownHeard: helemaal gehoorde nummers, versies samen, worship apart, hoes uit eerdere voorstellen', () => {
+  const plays = [
+    pl('bel1', 'Believer', 'Imagine Dragons', NOW - 5 * DAY, 'full', 'Standaard'),
+    pl('bel2', 'Believer - Remastered', 'Imagine Dragons', NOW - 2 * DAY, 'full'),
+    pl('bel2', 'Believer - Remastered', 'Imagine Dragons', NOW - DAY, 'skip', 'Standaard'),
+    pl('sk', 'Skipped', 'Nobody', NOW - DAY, 'skip', 'Standaard'),
+    pl('w', 'Gratitude', 'Brandon Lake', NOW - DAY, 'full', 'Worship'),
+  ];
+  const withCover = { ...t('bel2', 'Believer - Remastered', 'Imagine Dragons'), image: 'cover.jpg' };
+  const own = ownHeard(plays, { worship: false, knownTracks: [withCover] });
+  assert.equal(own.length, 1, 'alleen helemaal gehoord, geen worship buiten worship');
+  assert.equal(own[0].full, 2);
+  assert.equal(own[0].skips, 1);
+  assert.equal(own[0].track.id, 'bel2', 'laatste versie');
+  assert.equal(own[0].track.image, 'cover.jpg');
+  const w = ownHeard(plays, { worship: true });
+  assert.deepEqual(w.map((o) => o.track.id), ['w']);
+  assert.deepEqual(w[0].track.artists, ['Brandon Lake']);
+});
+
+test('withOwnHistory: bekende nummers krijgen heard, eigen nummers komen erbij (recent = nu)', () => {
+  const pool = buildPool({
+    topShort: [t('fav', 'Fav', 'A')], topMedium: [], topLong: [t('old', 'Oldie', 'B')],
+    recent: [], saved: [t('sv', 'Saved', 'C')],
+  });
+  const own = ownHeard(
+    [
+      pl('old', 'Oldie', 'B', NOW - 3 * DAY, 'full'),
+      pl('bel', 'Believer', 'Imagine Dragons', NOW - 2 * DAY, 'full'),
+      pl('bel', 'Believer', 'Imagine Dragons', NOW - DAY, 'full'),
+      pl('bel', 'Believer', 'Imagine Dragons', NOW - 3 * 3600_000, 'full'),
+      pl('long', 'Long Ago', 'D', NOW - 45 * DAY, 'full'),
+    ],
+    { worship: false },
+  );
+  const merged = withOwnHistory(pool, own, NOW);
+  assert.deepEqual(merged.map((p) => [p.id, p.tier, p.heard ?? 0]), [
+    ['fav', 'nu', 0],
+    ['bel', 'nu', 3], // meest gehoord eerst
+    ['old', 'nu', 1], // ouder in Spotify, maar deze maand nog gehoord
+    ['long', 'ouder', 1], // oudere: wat je echt hoorde eerst
+    ['sv', 'ouder', 0],
+  ]);
+  assert.equal(merged.find((p) => p.id === 'bel')?.src, 'eigen');
+  assert.equal(merged.find((p) => p.id === 'old')?.src, 'top');
+});
+
+test('heardKeys: pool en alles wat je ooit helemaal hoorde, niet wat je alleen skipte', () => {
+  const keys = heardKeys(buildPool({ topShort: [t('a', 'A', 'X')], topMedium: [], topLong: [], recent: [], saved: [] }), [
+    pl('w', 'Wake Me Up', 'Avicii', NOW - 50 * DAY, 'full', 'Gym'),
+    pl('s', 'Skip Only', 'Nobody', NOW - DAY, 'skip'),
+  ]);
+  assert.ok(keys.has('a|x'));
+  assert.ok(keys.has('wake me up|avicii'));
+  assert.ok(!keys.has('skip only|nobody'));
+});
+
+test('verzoek: pool-regel toont heard, en planTracks pakt nummers uit eerdere voorstellen', () => {
+  const pool = withOwnHistory([], ownHeard([pl('bel', 'Believer', 'Imagine Dragons', NOW - DAY, 'full'), pl('bel', 'Believer', 'Imagine Dragons', NOW, 'full')], { worship: false }), NOW);
+  const ctx = { rules: DEFAULT_RULES, vibe: parseVibe('Standaard', DEFAULT_RULES), signals: { resting: {}, notNow: {}, patterns: [], disliked: [] }, now: NOW };
+  const refs = poolForClaude(pool, ctx);
+  const req = buildRequest({ id: 'x2', vibe: ctx.vibe, refs, rules: DEFAULT_RULES, signals: ctx.signals, learned: EMPTY_LEARNED, avoid: [], now: new Date(NOW), model: 'sonnet' });
+  assert.equal(req.pool, 't1|Believer|Imagine Dragons|nu|heard 2x');
+  const plan = { items: [{ track: t('x', 'X', 'Y'), style: 'Pop', isNew: false, energy: 3 }], spares: [{ track: t('z', 'Z', 'Y'), style: 'Pop', isNew: true, energy: 3 }] } as unknown as Plan;
+  assert.deepEqual(planTracks([plan]).map((x) => x.id), ['x', 'z']);
+});

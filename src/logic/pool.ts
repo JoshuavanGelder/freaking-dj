@@ -1,10 +1,10 @@
 // De kandidaten uit je luistergeschiedenis en het verzoek dat naar Claude gaat.
-import type { Learned, Plan, PlanItem, PoolTrack, Rules, Signals, Track, VibeInfo } from './types.ts';
+import type { Learned, Plan, PlanItem, Play, PoolTrack, Rules, Signals, Track, VibeInfo } from './types.ts';
 import { norm, normTitle, songKey } from './text.ts';
 import { FRESH_START, rejectReason, type EnforceContext } from './rules.ts';
-import { PROFILE_NOTES, newEveryFor, sameVibe, type VibeStat } from './profiles.ts';
+import { PROFILE_NOTES, newEveryFor, profileOf, sameVibe, type VibeStat } from './profiles.ts';
 import { notNowActive } from './learning.ts';
-import { learnGroup, patternApplies, patternFor } from './patterns.ts';
+import { learnGroup, patternApplies, patternFor, primaryArtist } from './patterns.ts';
 
 export type HistoryInput = {
   topShort: Track[]; // laatste ~4 weken
@@ -18,6 +18,9 @@ export type HistoryInput = {
 export function buildPool(h: HistoryInput): PoolTrack[] {
   const plays = new Map<string, number>();
   for (const r of h.recent) plays.set(r.track.id, (plays.get(r.track.id) ?? 0) + 1);
+  // Toplijsten en opgeslagen nummers ken je echt. Wat alleen in Spotify's laatste 50 staat kan ook net door de DJ geïntroduceerd zijn.
+  const topKeys = new Set([...h.topShort, ...h.topMedium, ...h.topLong].map((t) => songKey(t.name, t.artists)));
+  const savedKeys = new Set(h.saved.map((t) => songKey(t.name, t.artists)));
   const out: PoolTrack[] = [];
   const seenId = new Set<string>();
   const seenSong = new Set<string>();
@@ -26,7 +29,8 @@ export function buildPool(h: HistoryInput): PoolTrack[] {
     if (seenId.has(t.id) || seenSong.has(key)) return;
     seenId.add(t.id);
     seenSong.add(key);
-    out.push({ ...t, tier, plays: plays.get(t.id) ?? 0 });
+    const src = topKeys.has(key) ? 'top' : savedKeys.has(key) ? 'saved' : 'recent';
+    out.push({ ...t, tier, plays: plays.get(t.id) ?? 0, src });
   };
   const recentByCount = [...new Map(h.recent.map((r) => [r.track.id, r.track])).values()].sort(
     (a, b) => (plays.get(b.id) ?? 0) - (plays.get(a.id) ?? 0),
@@ -40,10 +44,114 @@ export function buildPool(h: HistoryInput): PoolTrack[] {
   return out;
 }
 
+// ---------- je eigen luistergeschiedenis (wat de app je zelf heeft horen afluisteren) ----------
+// Spotify geeft maar ~50 recente nummers en toplijsten die traag bijwerken. Wat je via de DJ (of zelf in Spotify) helemaal
+// afluisterde stond daardoor vaak niet in de pool: Claude bood het dan aan als "nieuw" (Believer 41×), en de app zette er
+// NIEUW bij. De app houdt zelf 60 dagen plays bij; alles wat je daarin helemaal hoorde is een bekend nummer.
+
+const DAY_MS = 86400000;
+/** Helemaal gehoord in de laatste 30 dagen = huidige favoriet ('nu'), anders 'ouder'. */
+export const OWN_NU_DAYS = 30;
+
+export type OwnHeard = { track: Track; full: number; skips: number; lastFull: number };
+
+/**
+ * Nummers die je de laatste 60 dagen minstens één keer helemaal hoorde (alle versies samen), meest gehoord eerst.
+ * Worship-vibe: alleen wat je bij worship hoorde; anders alles behalve worship-sessies.
+ * `knownTracks` (uit eerdere voorstellen) geeft hoes en alle artiesten; anders bouwen we het nummer uit de play.
+ */
+export function ownHeard(plays: Play[], opts: { worship: boolean; knownTracks?: Track[] }): OwnHeard[] {
+  const byId = new Map<string, Track>();
+  const byKey = new Map<string, Track>();
+  for (const t of opts.knownTracks ?? []) {
+    if (!byId.has(t.id)) byId.set(t.id, t);
+    const k = songKey(t.name, t.artists);
+    if (!byKey.has(k) || (!byKey.get(k)!.image && t.image)) byKey.set(k, t);
+  }
+  const per = new Map<string, { last: Play; full: number; skips: number; lastFull: number }>();
+  for (const p of plays) {
+    if ((profileOf(p.vibe) === 'worship') !== opts.worship) continue;
+    const k = songKey(p.name, [primaryArtist(p.artist)]);
+    const s = per.get(k) ?? { last: p, full: 0, skips: 0, lastFull: 0 };
+    if (p.start >= s.last.start) s.last = p;
+    if (p.outcome === 'full') {
+      s.full++;
+      s.lastFull = Math.max(s.lastFull, p.start);
+    } else s.skips++;
+    per.set(k, s);
+  }
+  const out: OwnHeard[] = [];
+  for (const [k, s] of per) {
+    if (!s.full) continue;
+    const p = s.last;
+    const track = byId.get(p.id) ?? byKey.get(k) ?? { id: p.id, name: p.name, artists: p.artist.split(/,\s*/).filter(Boolean), durationMs: p.lengthMs };
+    out.push({ track, full: s.full, skips: s.skips, lastFull: s.lastFull });
+  }
+  return out.sort((a, b) => b.full - a.full || b.lastFull - a.lastFull);
+}
+
+/**
+ * Vult de Spotify-pool aan met je eigen luistergeschiedenis. Nummers die er al in staan krijgen `heard` (en worden 'nu' als je
+ * ze de laatste 30 dagen helemaal hoorde); de rest komt erbij als bekend nummer (`src: 'eigen'`).
+ * Volgorde: Spotify's huidige favorieten, dan je eigen recente nummers (meest gehoord eerst), dan de oudere (ook meest gehoord eerst).
+ */
+export function withOwnHistory(pool: PoolTrack[], own: OwnHeard[], now: number): PoolTrack[] {
+  const recent = (o: OwnHeard) => now - o.lastFull < OWN_NU_DAYS * DAY_MS;
+  const byId = new Map<string, OwnHeard>();
+  const byKey = new Map<string, OwnHeard>();
+  for (const o of own) {
+    byId.set(o.track.id, o);
+    const k = songKey(o.track.name, o.track.artists);
+    if (!byKey.has(k)) byKey.set(k, o);
+  }
+  const used = new Set<OwnHeard>();
+  const spotifyNu: PoolTrack[] = [];
+  const upgraded: { t: PoolTrack; o: OwnHeard }[] = [];
+  const ouder: PoolTrack[] = [];
+  for (const t of pool) {
+    const o = byId.get(t.id) ?? byKey.get(songKey(t.name, t.artists));
+    if (!o) {
+      (t.tier === 'nu' ? spotifyNu : ouder).push(t);
+      continue;
+    }
+    used.add(o);
+    const withHeard: PoolTrack = { ...t, heard: o.full };
+    if (t.tier === 'nu') spotifyNu.push(withHeard);
+    else if (recent(o)) upgraded.push({ t: { ...withHeard, tier: 'nu' }, o });
+    else ouder.push(withHeard);
+  }
+  const added = own.filter((o) => !used.has(o));
+  const ownNu = [
+    ...upgraded,
+    ...added.filter(recent).map((o) => ({ t: { ...o.track, tier: 'nu' as const, plays: 0, heard: o.full, src: 'eigen' as const }, o })),
+  ].sort((a, b) => b.o.full - a.o.full || b.o.lastFull - a.o.lastFull);
+  const ownOuder = added.filter((o) => !recent(o)).map((o) => ({ ...o.track, tier: 'ouder' as const, plays: 0, heard: o.full, src: 'eigen' as const }));
+  // Bij de oudere nummers gaat wat je echt afluisterde voor (anders valt het weg achter de 160 opgeslagen/oude toplijst-nummers).
+  const older = [...ownOuder, ...ouder].sort((a, b) => (b.heard ?? 0) - (a.heard ?? 0));
+  return [...spotifyNu, ...ownNu.map((x) => x.t), ...older];
+}
+
+/** Alles wat je kent (pool, eigen geschiedenis, alles wat je ooit helemaal hoorde): zo'n nummer is nooit NIEUW. */
+export function heardKeys(pool: PoolTrack[], plays: Play[]): Set<string> {
+  const keys = new Set(pool.map((t) => songKey(t.name, t.artists)));
+  for (const p of plays) if (p.outcome === 'full') keys.add(songKey(p.name, [primaryArtist(p.artist)]));
+  return keys;
+}
+
+/** Alle nummers uit eerdere voorstellen (met hoes), om je eigen geschiedenis mee aan te vullen. */
+export function planTracks(plans: Plan[]): Track[] {
+  return plans.flatMap((p) => [...p.items, ...(p.spares ?? [])].map((i) => i.track));
+}
+
+/** Puur het Spotify-nummer, zonder pool-velden. */
+export function plainTrack(t: Track & Partial<PoolTrack>): Track {
+  return { id: t.id, name: t.name, artists: t.artists, durationMs: t.durationMs, ...(t.image ? { image: t.image } : {}) };
+}
+
 export type ClaudeRef = { ref: string; track: PoolTrack };
 
 /** Pool voor Claude: alleen wat mag, met korte verwijzingen (t1, t2 ...), zodat Claude geen id's hoeft te verzinnen. */
-export function poolForClaude(pool: PoolTrack[], ctx: EnforceContext, max = { nu: 220, ouder: 160 }): ClaudeRef[] {
+export function poolForClaude(pool: PoolTrack[], ctx: EnforceContext, max = { nu: 300, ouder: 160 }): ClaudeRef[] {
   // Nummers die je bij deze vibe al helemaal afluisterde komen eerst (en tellen niet mee voor het maximum).
   const here: PoolTrack[] = [];
   const nu: PoolTrack[] = [];
@@ -223,7 +331,7 @@ export function buildRequest(args: {
         const today = args.heardRecently?.has(t.id) ? '|heard today' : '';
         const pat = patternFor(signals, t, vibe.text);
         const skipped = pat ? (pat.phase === 'test' ? '|retest' : '|skipped lately') : '';
-        return `${r.ref}|${clean(t.name)}|${clean(t.artists.join(', '))}|${t.tier}${t.plays ? `|${t.plays}x recent` : ''}${here}${today}${skipped}`;
+        return `${r.ref}|${clean(t.name)}|${clean(t.artists.join(', '))}|${t.tier}${t.plays ? `|${t.plays}x recent` : ''}${t.heard ? `|heard ${t.heard}x` : ''}${here}${today}${skipped}`;
       })
       .join('\n'),
     model: args.model,

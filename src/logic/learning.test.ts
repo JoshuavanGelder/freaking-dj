@@ -477,3 +477,24 @@ test('heard today: bij Gym alleen wat je in de gym hoorde, bij Standaard alles',
   assert.deepEqual([...heardRecentlyFor('Gym', plays, recent, NOW)].sort(), ['gymtrack']);
   assert.deepEqual([...heardRecentlyFor('Standaard', plays, recent, NOW)].sort(), ['bang', 'gymtrack', 'pc']);
 });
+
+test('onterecht NIEUW: staat in je Spotify-toplijst, dan gelden de drempels van een bekend nummer', () => {
+  // Believer stond als "nieuw" in een voorstel (fromPlanNew) en werd één keer snel geskipt.
+  const plays = [play('p1', T0, 'full'), play('bel', T0 + 4 * MIN, 'skip', 5000, { name: 'Believer', fromPlanNew: true }), play('p2', T0 + 4 * MIN + 5000, 'full')];
+  const est = new Set([countKey('Believer', 'Artiest bel')]);
+  const before = computeSignals(learned(plays), { known: new Set(['bel']), now: NOW });
+  assert.equal(find(before, 'bel')?.level, 'minder', 'zonder toplijst: behandeld als nieuw nummer');
+  const after = computeSignals(learned(plays), { known: new Set(['bel']), establishedKeys: est, now: NOW });
+  assert.equal(find(after, 'bel'), undefined, 'bekend nummer: één skip zegt niks');
+});
+
+test('onterecht NIEUW: een oud "weg"-oordeel als nieuw nummer wordt opnieuw beoordeeld', () => {
+  const plays = daily('bel', [0, 1], { fromPlanNew: true, name: 'Believer' });
+  const s1 = computeSignals(learned(plays), { known: new Set(['bel']), now: T0 + 2 * DAY });
+  assert.equal(find(s1, 'bel')?.level, 'weg');
+  const verdicts = s1.verdicts;
+  const est = new Set([countKey('Believer', 'Artiest bel')]);
+  const s2 = computeSignals(learned(plays, { verdicts }), { known: new Set(['bel']), establishedKeys: est, now: T0 + 2 * DAY + MIN });
+  assert.notEqual(find(s2, 'bel')?.level, 'weg', 'bekend nummer met 2 skips: hooguit minder');
+  assert.equal(Object.keys(s2.verdicts ?? {}).length, 0, 'oordeel opgeheven');
+});
