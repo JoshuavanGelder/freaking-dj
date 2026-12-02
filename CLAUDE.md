@@ -106,6 +106,20 @@ en **Worship**; ~5% is iets anders (`overig`, werkt zoals altijd). `profileOf` h
   telt bij Standaard plays uit elke vibe behalve worship.
 - Live DJ-plays (ook reserves) krijgen de Live-vibe via `tagPlays(…, live)`, zodat de gym-sessies echt meetellen.
 
+## Pool en "nieuw" (`src/logic/pool.ts`, sinds 02-12)
+Klacht: weinig eigen nummers terug en NIEUW bij nummers die hij al vaak hoorde. Oorzaak: de pool kwam alleen uit Spotify (toplijsten,
+laatste 50, opgeslagen; ~70 `nu`), dus wat hij via de DJ afluisterde ontbrak; Claude bood dat steeds als nieuw aan (Believer 41×,
+Wake Me Up 29×) en de app markeerde nieuw alleen als het niet "bewezen bij deze vibe" was.
+- `ownHeard` + `withOwnHistory`: alles wat `learned.plays` (60 d) minstens één keer helemaal hoorde gaat de pool in met `|heard Nx`
+  (worship-sessies alleen bij Worship). Laatste 30 d gehoord = `nu` (ook een Spotify-`ouder`-nummer), anders `ouder`; meest gehoord eerst.
+  Hoes/artiesten uit eerdere voorstellen (`planTracks`); ontbreekt de hoes, dan haalt `fetchCovers` hem op (`sp.track`, max 40).
+  `poolForClaude` max `nu` 300.
+- NIEUW (`isNew`) = niet in de pool en nooit helemaal gehoord (`heardKeys`), ongeacht Claude's `new`.
+- `buildPool` zet `src` (top/saved/recent); `topTracks` haalt tot ~99 per periode (tweede bladzijde vanaf offset 49).
+- Patronen: in toplijst/opgeslagen (`establishedKeys`) = bekend nummer, ook met `fromPlanNew`; een oud oordeel met reden "nieuw…"
+  op zo'n nummer wordt opgeheven en opnieuw beoordeeld.
+- Prompt: elk pool-nummer is bekend, nooit als nieuw teruggeven; nieuw = echt ongehoord, liever niet de grootste klassiekers.
+
 ## Leren van skips (`src/logic/learning.ts`)
 Native module `modules/spotify-watcher` (Kotlin): voorgronddienst (specialUse) die de Spotify-broadcasts
 `com.spotify.music.metadatachanged` / `playbackstatechanged` opvangt ("Apparaatuitzending" in Spotify aan)
