@@ -1,0 +1,378 @@
+{
+ "id": "mx7vl7uq-vqv64",
+ "finishedAt": "2026-12-03T18:16:27.296Z",
+ "durationMs": 24796,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Zwaar tillen, geen genade",
+  "note": "Ik heb je bewezen gymnummers voorop gezet en aangevuld met harde rap, rock en EDM-drops, met maar een paar nieuwe knallers ertussen.",
+  "items": [
+   {
+    "ref": "t7",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t10",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t49",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t12",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t2",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Bodies",
+    "artist": "Drowning Pool",
+    "style": "Rockanthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t9",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t13",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t56",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t1",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t18",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t5",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Turn Down for What",
+    "artist": "DJ Snake",
+    "style": "EDM",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t4",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t8",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t15",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t51",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t11",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t111",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Can't Be Touched",
+    "artist": "Roy Jones Jr.",
+    "style": "Hype rap",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t14",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t17",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t75",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t253",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t216",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t60",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t97",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t53",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Warriors",
+    "artist": "Imagine Dragons",
+    "style": "Rockanthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t117",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t107",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t255",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t39",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t184",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Berzerk",
+    "artist": "Eminem",
+    "style": "Hype rap",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t48",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t174",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t200",
+    "title": "",
+    "artist": "",
+    "style": "Hype rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t130",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t96",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t252",
+    "title": "",
+    "artist": "",
+    "style": "Rockanthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t23",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Survival",
+    "artist": "Eminem",
+    "style": "Hype rap",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t69",
+    "title": "",
+    "artist": "",
+    "style": "Party-dance",
+    "new": false,
+    "energy": 4
+   }
+  ]
+ },
+ "costUsd": 0.183956,
+ "model": "opus"
+}
