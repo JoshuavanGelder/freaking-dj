@@ -1,0 +1,178 @@
+{
+ "id": "mx7gshj0-493wq",
+ "finishedAt": "2026-12-03T11:22:00.222Z",
+ "durationMs": 13048,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Rap, country en Eurovisie",
+  "note": "Je krijgt meer NF, Eminem, Alex Warren, Morgan Wallen en Eurovisie, omdat je die helemaal uitluisterde, en geen dance of oude rock meer, want die skipte je.",
+  "items": [
+   {
+    "ref": "t8",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t28",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t26",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Smile",
+    "artist": "Morgan Wallen",
+    "style": "Country",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t11",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t30",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t39",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "RUNNING",
+    "artist": "NF",
+    "style": "Rap",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t18",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t20",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t41",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Hold Me Like a Grudge",
+    "artist": "Fall Out Boy",
+    "style": "Poprock",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t7",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t13",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 4
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t21",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t81",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t42",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t64",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t85",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 4
+   }
+  ]
+ },
+ "costUsd": 0.166692,
+ "model": "opus"
+}
