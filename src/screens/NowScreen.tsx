@@ -8,7 +8,7 @@ import { useLive } from '../live';
 import { useNav } from '../nav';
 import { C } from '../theme';
 import { Icon } from '../icons';
-import { Banner, Bar, Button, Chip, Cover, Field, H1, IconButton, Row, T, TrackRow } from '../ui';
+import { Badge, Banner, Bar, Button, Chip, Cover, Field, H1, IconButton, Row, T, TrackRow } from '../ui';
 import { snapshot, type Snapshot } from '../services/player';
 import { uniqueQueue } from '../logic/queue';
 
@@ -68,13 +68,17 @@ export function NowScreen() {
     };
   }, [load]);
 
-  // Welke nummers kwamen uit een voorstel (en uit welke vibe)?
+  // Welke nummers kwamen uit een voorstel (en uit welke vibe)? Ook de reserves: Live DJ kiest daar ook uit.
+  // Nieuwste voorstel wint (staat als laatste in de lus).
   const shownQueue = snap ? uniqueQueue(snap.current, snap.queue) : [];
   const fromPlan = new Map<string, { vibe: string; isNew: boolean }>();
-  for (const p of [...state.plans].reverse()) for (const it of p.items) fromPlan.set(it.track.id, { vibe: p.vibe, isNew: it.isNew });
+  for (const p of [...state.plans].reverse())
+    for (const it of [...p.items, ...(p.spares ?? [])]) fromPlan.set(it.track.id, { vibe: p.vibe, isNew: it.isNew });
 
   const pb = snap?.playback;
   const item = pb?.item ?? snap?.current ?? null;
+  // Het nummer dat nu speelt: van de DJ (uit welke vibe) en nieuw voor jou?
+  const itemSrc = item ? fromPlan.get(item.id) : undefined;
   const progress = pb ? pb.progressMs + (pb.isPlaying ? Date.now() - pb.at : 0) : 0;
   void tick;
 
@@ -115,7 +119,12 @@ export function NowScreen() {
             </View>
             <View style={{ gap: 4 }}>
               <H1 style={{ fontSize: 24 }}>{item.name}</H1>
-              <T color={C.muted}>{item.artists.join(', ')}</T>
+              <Row style={{ gap: 8 }}>
+                {itemSrc?.isNew ? <Badge label="NIEUW" /> : null}
+                <T color={C.muted} style={{ flex: 1 }}>
+                  {itemSrc ? `${item.artists.join(', ')} · ${itemSrc.vibe}` : item.artists.join(', ')}
+                </T>
+              </Row>
             </View>
             <View style={{ gap: 6 }}>
               <Bar pct={(100 * progress) / (item.durationMs || 1)} />
