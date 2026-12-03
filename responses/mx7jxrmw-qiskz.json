@@ -1,0 +1,178 @@
+{
+ "id": "mx7jxrmw-qiskz",
+ "finishedAt": "2026-12-03T12:50:09.515Z",
+ "durationMs": 13650,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Wallen, Warren en Eurovisie",
+  "note": "Je kreeg meer country, Alex Warren, Eurovisie en Eminem, omdat je die helemaal uitluisterde, en minder Imagine Dragons en OneRepublic, die je snel skipte.",
+  "items": [
+   {
+    "ref": "t69",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t15",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t28",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t21",
+    "title": "",
+    "artist": "",
+    "style": "Poprock",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "Chasin' You",
+    "artist": "Morgan Wallen",
+    "style": "Country",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t48",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t65",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t8",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t52",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Before You Leave Me",
+    "artist": "Alex Warren",
+    "style": "Poprock",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t24",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t30",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t80",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t18",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Save Me",
+    "artist": "Jelly Roll",
+    "style": "Country",
+    "new": true,
+    "energy": 2
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t29",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t26",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t14",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t27",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t103",
+    "title": "",
+    "artist": "",
+    "style": "Rap",
+    "new": false,
+    "energy": 3
+   }
+  ]
+ },
+ "costUsd": 0.163324,
+ "model": "opus"
+}
