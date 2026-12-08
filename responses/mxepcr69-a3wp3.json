@@ -1,0 +1,178 @@
+{
+ "id": "mxepcr69-a3wp3",
+ "finishedAt": "2026-12-08T12:56:07.415Z",
+ "durationMs": 13600,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Meer NF, Eurovisie en Frans",
+  "note": "Je kreeg meer van wat je helemaal uitluisterde: NF, Eurovisie, Franse pop, Alex Warren en country. Avicii, Fall Out Boy, Flo Rida en Alan Walker heb ik weggelaten.",
+  "items": [
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "Hip-hop",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t31",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t20",
+    "title": "",
+    "artist": "",
+    "style": "Franse pop",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t15",
+    "title": "",
+    "artist": "",
+    "style": "Pop",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t33",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Ta fête",
+    "artist": "Stromae",
+    "style": "Franse pop",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t10",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t11",
+    "title": "",
+    "artist": "",
+    "style": "Hip-hop",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t22",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t36",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t110",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t27",
+    "title": "",
+    "artist": "",
+    "style": "Hip-hop",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "SNAP",
+    "artist": "Rosa Linn",
+    "style": "Eurovisie-pop",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t9",
+    "title": "",
+    "artist": "",
+    "style": "Pop",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t34",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 4
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t72",
+    "title": "",
+    "artist": "",
+    "style": "Eurovisie-pop",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t57",
+    "title": "",
+    "artist": "",
+    "style": "Franse pop",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t147",
+    "title": "",
+    "artist": "",
+    "style": "Pop",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t91",
+    "title": "",
+    "artist": "",
+    "style": "Franse pop",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t16",
+    "title": "",
+    "artist": "",
+    "style": "Country",
+    "new": false,
+    "energy": 3
+   }
+  ]
+ },
+ "costUsd": 0.17107999999999998,
+ "model": "opus"
+}
