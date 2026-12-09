@@ -1,0 +1,378 @@
+{
+ "id": "mxg7zffb-2a6f5",
+ "finishedAt": "2026-12-09T14:25:36.359Z",
+ "durationMs": 25173,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Zwaar tillen, vol gas",
+  "note": "Je bewezen gymnummers vooraan, aangevuld met harde rap, rock en EDM en een paar nieuwe knallers met dezelfde energie.",
+  "items": [
+   {
+    "ref": "t4",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t10",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t32",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t13",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t3",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t8",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Phenomenal",
+    "artist": "Eminem",
+    "style": "Hype-rap",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t1",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t9",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t15",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t2",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t5",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Monster",
+    "artist": "Skillet",
+    "style": "Rock",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t12",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t14",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t29",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t86",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t279",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t79",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Courtesy Call",
+    "artist": "Thousand Foot Krutch",
+    "style": "Rock",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t38",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t7",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t154",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t82",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t49",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Warriors",
+    "artist": "Imagine Dragons",
+    "style": "Power-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t69",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t46",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t269",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "t103",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t153",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Survival",
+    "artist": "Eminem",
+    "style": "Hype-rap",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t66",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t124",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t31",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t97",
+    "title": "",
+    "artist": "",
+    "style": "Power-anthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Hero",
+    "artist": "Skillet",
+    "style": "Rock",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t113",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t244",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 4
+   }
+  ],
+  "spares": [
+   {
+    "ref": "t28",
+    "title": "",
+    "artist": "",
+    "style": "Hype-rap",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t94",
+    "title": "",
+    "artist": "",
+    "style": "Rock",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t148",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t264",
+    "title": "",
+    "artist": "",
+    "style": "EDM",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Venom",
+    "artist": "Eminem",
+    "style": "Hype-rap",
+    "new": true,
+    "energy": 5
+   }
+  ]
+ },
+ "costUsd": 0.187284,
+ "model": "opus"
+}
