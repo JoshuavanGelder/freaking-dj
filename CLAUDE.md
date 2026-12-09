@@ -78,6 +78,11 @@ Zet steeds maar één nummer vooruit in de Spotify-wachtrij en kiest het volgend
   en `liveStart` (herstart van de dienst) maakt `served` leeg, waarna alleen de JS-kant het geheugen nog heeft.
   Een `queuedId` dat al speelt is verouderd: `observe` en `reconcileNative` herstellen dat (de lus kiest dan het echte volgende), en de
   reload-knop zegt alleen "klopt" als het nummer echt in `q.next` staat; loopt de app achter (`appLagging`) dan herstelt hij niets.
+- **Wisselen van sessie** (bv. Standaard → Gym, sinds 09-12): `start` stopt een lopende Live DJ eerst helemaal (`commit(null)` +
+  `W.liveStop()`), zodat de dienst tijdens het vervangen geen oude nummers klaarzet. Sessienummer `gen` (telt op bij start en stop):
+  lusrondje (`tick`, via `put`/`stale`), `replan` en `resync` leggen niets meer vast als er intussen een andere sessie is.
+  Aanleiding: een rondje van de oude Standaard-sessie las de oude toestand, wachtte op Spotify en zette die daarna over de nieuwe
+  Gym-sessie heen ("Live DJ · Standaard" in de gym).
 - **Reload-knop op het Nu-scherm** (`resync` in `live.tsx`, `missingQueued` in `live.ts`): controleert of `queuedId` nog in de
   Spotify-wachtrij staat (of al speelt) en zet het anders opnieuw klaar, ook bij de dienst (`liveSetQueued`). Voor als je de
   wachtrij leegmaakte terwijl Live DJ liep. Beperking: Spotify toont maar ±20 nummers van de wachtrij.
