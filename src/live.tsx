@@ -76,6 +76,10 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
   const idleSince = useRef<number | null>(null);
   const pendingSince = useRef<number | null>(null);
   const restrictedDev = useRef<string | null>(null); // apparaat dat geen wachtrij-commando's aanneemt
+  // Sessienummer: telt op bij elke start en stop. Een lusrondje of bijsturing die nog bezig was met de vorige
+  // sessie mag daarna niets meer vastleggen. Aanleiding 09-12: Standaard liep, Joshua startte Live DJ met Gym,
+  // en een rondje van de oude sessie zette Standaard er weer overheen ("Live DJ · Standaard" in de gym).
+  const gen = useRef(0);
   const native = W.available;
 
   // De store is leidend bij opstarten (Live DJ loopt door na herstart van de app).
@@ -94,6 +98,8 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
         prev.status === next.status &&
         prev.queuedId === next.queuedId &&
         prev.planId === next.planId &&
+        prev.vibe === next.vibe &&
+        prev.startedAt === next.startedAt &&
         prev.note === next.note &&
         prev.upcoming.length === next.upcoming.length &&
         prev.played.length === next.played.length &&
@@ -149,6 +155,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
       const L = liveRef.current;
       if (!L || replanBusy.current) return;
       if (!manual && Date.now() - lastReplanTry.current < 60_000) return;
+      const g = gen.current; // hoort bij deze sessie; is er intussen een nieuwe gestart, dan niets toepassen
       replanBusy.current = true;
       lastReplanTry.current = Date.now();
       setReplanning(true);
@@ -194,8 +201,10 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
           excludeUsed: true,
           moreArtists: L.moreArtists ?? [],
         });
-        savePlan({ ...out.plan, title: `Live: ${out.plan.title}` });
         update((x) => ({ ...x, lastResponse: out.response }));
+        // Intussen een andere sessie gestart (bv. van Standaard naar Gym)? Dan hoort dit antwoord nergens meer bij.
+        if (g !== gen.current) return;
+        savePlan({ ...out.plan, title: `Live: ${out.plan.title}` });
         let cur = liveRef.current;
         if (cur && cur.status === 'actief') {
           // Claude deed er even over: eerst bijwerken wat de dienst en Spotify intussen deden, zodat er
@@ -205,6 +214,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
             if (ns?.active) cur = reconcileNative(cur, ns, lookup, Date.now());
           }
           const q = await sp.queue().catch(() => null);
+          if (g !== gen.current) return;
           const inSpotify = q ? [...(q.current ? [q.current] : []), ...q.next] : [];
           const note = manual ? `Bijgestuurd: ${adjust.split('.')[0]}` : 'Claude heeft de rest aangepast aan wat je skipte en luisterde';
           const added = new Set(out.plan.addedIds ?? []);
@@ -221,6 +231,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
       } catch (e: any) {
         const resp = e instanceof DjError ? (e as any).response : null;
         if (resp) update((x) => ({ ...x, lastResponse: resp }));
+        if (g !== gen.current) return; // fout van een oude sessie: niet tonen bij de nieuwe
         setError(e instanceof DjError && e.kind === 'limiet' ? `Je Claude-limiet is op${e.resetAt ? ` (weer beschikbaar: ${e.resetAt})` : ''}; de DJ kiest verder zelf uit de lijst.` : `Bijsturen lukte niet: ${e?.message ?? e}`);
       } finally {
         replanBusy.current = false;
@@ -235,8 +246,15 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
     const L0 = liveRef.current;
     if (!L0 || L0.status !== 'actief' || busy.current) return;
     busy.current = true;
+    // Dit rondje hoort bij deze sessie. Is er intussen een nieuwe gestart (of gestopt), dan legt het niets meer vast.
+    const g = gen.current;
+    const stale = () => g !== gen.current;
+    const put = (next: LiveState | null) => {
+      if (!stale()) commit(next);
+    };
     try {
       const pb = await sp.playback();
+      if (stale()) return;
       const now = Date.now();
       const devKey = pb.device?.id ?? pb.device?.name ?? null;
       if (restrictedDev.current && devKey !== restrictedDev.current) {
@@ -247,7 +265,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
       if (!pb.item || !pb.isPlaying) {
         idleSince.current ??= now;
         if (now - idleSince.current > IDLE_STOP_MS) {
-          commit(null);
+          put(null);
           W.liveStop().catch(() => undefined);
           setError('Live DJ gestopt: er speelde een half uur niets.');
           return;
@@ -258,10 +276,11 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
       let L1 = L0;
       if (native) {
         const ns = await W.liveState();
+        if (stale()) return;
         if (ns) {
           if (!ns.active) {
             if (ns.error.includes('gestopt')) {
-              commit(null);
+              put(null);
               setError(ns.error);
               return;
             }
@@ -274,7 +293,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
         }
       }
       const r = observe(L1, { id: pb.item?.id ?? null, progressMs: pb.progressMs, durationMs: pb.item?.durationMs ?? 0, isPlaying: pb.isPlaying, at: now }, lookup);
-      commit(r.state);
+      put(r.state);
       for (const a of r.actions) {
         if (a.type === 'queueNext') {
           const L = liveRef.current;
@@ -296,16 +315,17 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
             if (now - pendingSince.current < NATIVE_GRACE_MS) continue;
           }
           pendingSince.current = null;
+          if (stale()) return;
           const pick = pickNext(L, pb.item ? { artists: pb.item.artists, name: pb.item.name } : null, allowed);
           if (!pick) continue;
           const t = takeNext(L, pick.index, now, pick.why);
-          commit(t.state); // eerst vastleggen, zodat er nooit twee tegelijk in de wachtrij gaan
+          put(t.state); // eerst vastleggen, zodat er nooit twee tegelijk in de wachtrij gaan
           try {
             await sp.addToQueue(t.item.track.id, pb.device?.id);
             if (native) await W.liveSetQueued(t.item.track.id, toCandidate(t.item));
           } catch (e: any) {
             const cur = liveRef.current;
-            if (cur) commit({ ...cur, queuedId: null, upcoming: [t.item, ...cur.upcoming] });
+            if (cur) put({ ...cur, queuedId: null, upcoming: [t.item, ...cur.upcoming] });
             if (/restricted/i.test(e?.message ?? '')) {
               restrictedDev.current = devKey;
               setError(restrictedMessage(pb.device?.name));
@@ -317,10 +337,12 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
           const L = liveRef.current;
           if (!L?.queuedId) continue;
           const q = await sp.queue().catch(() => null);
+          if (stale()) return;
           const still = q?.next.some((t) => t.id === L.queuedId);
           const cur = liveRef.current;
-          if (cur) commit(still ? { ...cur, queuedAt: Date.now() } : { ...cur, queuedId: null });
+          if (cur) put(still ? { ...cur, queuedAt: Date.now() } : { ...cur, queuedId: null });
         } else if (a.type === 'replan') {
+          if (stale()) return;
           const L = liveRef.current;
           if (!L) continue;
           const fb = feedbackForClaude(L);
@@ -328,7 +350,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
         }
       }
     } catch (e: any) {
-      setError(e?.message ?? String(e));
+      if (!stale()) setError(e?.message ?? String(e));
     } finally {
       busy.current = false;
     }
@@ -364,12 +386,24 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
     async (plan: Plan, mode: 'vervangen' | 'toevoegen', allowSkip: boolean) => {
       const first = plan.items[0];
       if (!first) return false;
+      // Nieuwe sessie. Liep er nog een Live DJ (bv. Standaard en nu wissel je naar Gym), dan stopt die eerst
+      // helemaal: anders zette een rondje of bijsturing van de oude sessie zich over de nieuwe heen, en zette
+      // de meeluister-dienst tijdens het vervangen nog oude nummers klaar.
+      const g = ++gen.current;
+      if (liveRef.current) {
+        commit(null);
+        await W.liveStop().catch(() => undefined);
+      }
+      idleSince.current = null;
+      pendingSince.current = null;
+      lastReplanTry.current = 0;
       setError(null);
       setStarting('Live DJ starten');
       try {
         const cancel = { cancelled: false };
         if (mode === 'vervangen') await replaceQueue([first.track], stateRef.current.rules, { allowSkip }, setStarting, cancel);
         else await addToEnd([first.track], stateRef.current.rules, setStarting, cancel);
+        if (g !== gen.current) return false; // intussen gestopt of opnieuw gestart
         const L = startLive(plan.id, plan.vibe, [...plan.items, ...plan.spares], first.track.id, Date.now());
         commit(L);
         if (native) await W.liveStart(first.track.id, candidates(L), toCandidate(first));
@@ -409,6 +443,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
     if (!L0 || L0.status !== 'actief') return null;
     if (busy.current) return { level: 'info' as const, text: 'Live DJ is net bezig met de wachtrij; probeer het zo nog eens.' };
     busy.current = true; // de lus wacht zolang, zodat er niet twee keer hetzelfde nummer wordt toegevoegd
+    const g = gen.current; // intussen een andere sessie gestart of gestopt? Dan niets meer doen
     try {
       // Spotify's wachtrij loopt na een skip of nummerwissel even achter: ziet het er kwijt uit, dan
       // eerst nog een keer kijken voordat we iets opnieuw toevoegen (anders staat het er dubbel in).
@@ -420,6 +455,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
           await new Promise((r) => setTimeout(r, RECHECK_MS));
           [q, pb] = await Promise.all([sp.queue(), sp.playback()]);
         }
+        if (g !== gen.current) return null;
         L = liveRef.current;
         if (!L || L.status !== 'actief') return null;
         const playingId = pb.item?.id ?? null;
@@ -458,7 +494,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
         throw e;
       }
       if (native && info) await W.liveSetQueued(id, { id, artists: info.track.artists, isNew: info.isNew, style: info.style, durationMs: info.track.durationMs, key: songKey(info.track.name, info.track.artists) });
-      const cur = liveRef.current;
+      const cur = g === gen.current ? liveRef.current : null;
       if (cur) commit({ ...cur, queuedAt: Date.now() });
       setError(null);
       return { level: 'ok' as const, text: `${info ? `"${info.track.name}"` : 'Het klaargezette nummer'} stond niet meer in je wachtrij en is opnieuw toegevoegd.` };
@@ -468,6 +504,7 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
   }, [commit, lookup, native]);
 
   const stop = useCallback(() => {
+    gen.current++; // wat nog bezig was voor deze sessie legt niets meer vast
     commit(null);
     setError(null);
     W.liveStop().catch(() => undefined);
