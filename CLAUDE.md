@@ -131,6 +131,12 @@ Wake Me Up 29×) en de app markeerde nieuw alleen als het niet "bewezen bij deze
 - Patronen: in toplijst/opgeslagen (`establishedKeys`) = bekend nummer, ook met `fromPlanNew`; een oud oordeel met reden "nieuw…"
   op zo'n nummer wordt opgeheven en opnieuw beoordeeld.
 - Prompt: elk pool-nummer is bekend, nooit als nieuw teruggeven; nieuw = echt ongehoord, liever niet de grootste klassiekers.
+- **Schakelaar "Nieuwe nummers"** (sinds 10-12, `rules.newTracks`, ontbreekt = aan; `NewTracksSwitch` op startscherm, Nu-scherm bij
+  Live DJ en Regels): uit = alleen bekende nummers. Claude krijgt `newTracks: false` (`dj/lib.mjs`: "newTracks: OFF", geen newEvery-regel;
+  gaat voor profiel, moreArtists en Joshua's eigen regels). De app dwingt het zelf af: `withoutNew` na `enforce` (aanvullen met bekende
+  reserves), "meer X" zoekt dan geen onbekende nummers, Live DJ: `withoutNewLive` op elke tick en meteen bij uitzetten, `allowed` weigert
+  nieuw, `start` begint met het eerste bekende nummer, chip "Meer nieuw" verborgen. Wat al klaarstaat in Spotify blijft. Weer aanzetten
+  brengt weggehaalde nummers niet terug; bij de volgende bijsturing komen er weer nieuwe.
 
 ## Leren van skips (`src/logic/learning.ts`)
 Native module `modules/spotify-watcher` (Kotlin): voorgronddienst (specialUse) die de Spotify-broadcasts
