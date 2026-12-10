@@ -14,6 +14,7 @@ import { totalMinutes } from '../logic/rules';
 import { fixTranscript, speechHints } from '../logic/speech';
 import { approvePattern, latestNotice } from '../logic/patterns';
 import type { Verdict } from '../logic/types';
+import { NewTracksSwitch } from './NewTracksSwitch';
 
 function greeting(d = new Date()): string {
   const h = d.getHours();
@@ -191,6 +192,8 @@ export function DjScreen() {
           </Pressable>
         ) : null}
       </Row>
+
+      <NewTracksSwitch />
 
       {state.vibes.length ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

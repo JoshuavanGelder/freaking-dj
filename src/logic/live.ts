@@ -212,6 +212,12 @@ export function pickNext(
   return { index: b.index, why };
 }
 
+/** Schakelaar "Nieuwe nummers" uit: de DJ kiest alleen nog uit nummers die je kent. Wat al klaarstaat in Spotify blijft. */
+export function withoutNewLive(s: LiveState): LiveState {
+  const upcoming = s.upcoming.filter((it) => !it.isNew);
+  return upcoming.length === s.upcoming.length ? s : { ...s, upcoming };
+}
+
 /** Haalt het gekozen nummer uit de lijst en zet het als "in de wachtrij". */
 export function takeNext(s: LiveState, index: number, now: number, why = ''): { state: LiveState; item: PlanItem } {
   const item = s.upcoming[index];

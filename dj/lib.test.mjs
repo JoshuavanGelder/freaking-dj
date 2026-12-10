@@ -94,3 +94,15 @@ test('renderRequest noemt de soort bijsturing', () => {
   assert.match(t, /adjustMode: toevoegen/);
   assert.match(t, /count: 26/);
 });
+
+test('renderRequest: nieuwe nummers uit = geen newEvery, wel duidelijke uit-regel', () => {
+  const base = { mode: 'nieuw', vibe: 'gym', now: 'dinsdag 14:00', count: 25, spares: 5, newEvery: 6, learned: {}, pool: '', previous: [] };
+  const off = renderRequest({ ...base, newTracks: false });
+  assert.match(off, /newTracks: OFF/);
+  assert.doesNotMatch(off, /newEvery:/);
+  const on = renderRequest({ ...base, newTracks: true });
+  assert.match(on, /newEvery: 1 new track per 5–6/);
+  assert.doesNotMatch(on, /newTracks: OFF/);
+  // Oudere app zonder de instelling: zoals altijd.
+  assert.match(renderRequest(base), /newEvery:/);
+});

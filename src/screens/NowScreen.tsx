@@ -11,6 +11,8 @@ import { Icon } from '../icons';
 import { Badge, Banner, Bar, Button, Chip, Cover, Field, H1, IconButton, Row, T, TrackRow } from '../ui';
 import { snapshot, type Snapshot } from '../services/player';
 import { uniqueQueue } from '../logic/queue';
+import { newTracksOn } from '../logic/rules';
+import { NewTracksSwitch } from './NewTracksSwitch';
 
 function mmss(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));
@@ -178,9 +180,12 @@ const STEER = ['Rustiger', 'Harder', 'Meer bekend', 'Meer nieuw', 'Andere stijl'
 
 /** Live DJ: wat hij klaarzette, waar hij uit kiest en waarmee je bijstuurt. */
 function LivePanel() {
+  const { state } = useApp();
   const { live, replanning, error, steer, stop, lookup } = useLive();
   const [text, setText] = useState('');
   if (!live) return null;
+  // "Meer nieuw" heeft geen zin als nieuwe nummers uit staan.
+  const chips = newTracksOn(state.rules) ? STEER : STEER.filter((x) => x !== 'Meer nieuw');
   const queued = live.queuedId ? lookup(live.queuedId) : null;
   const send = (t: string) => {
     if (!t.trim()) return;
@@ -233,9 +238,11 @@ function LivePanel() {
         )}
       </View>
 
+      <NewTracksSwitch boxed={false} />
+
       <View style={{ gap: 8 }}>
         <HScroll horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          {STEER.map((x) => (
+          {chips.map((x) => (
             <Chip key={x} label={x} onPress={() => send(x.toLowerCase())} />
           ))}
         </HScroll>

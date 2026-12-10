@@ -6,11 +6,11 @@ import { useApp } from './store';
 import * as sp from './services/spotify';
 import { addToEnd, replaceQueue } from './services/player';
 import { DjError, fetchHistory, makePlan } from './services/dj';
-import { appLagging, applyReplan, feedbackForClaude, isUsed, observe, pickNext, QUEUE_LAG_MS, reconcileNative, startLive, takeNext, usedSet, type LiveState } from './logic/live';
+import { appLagging, applyReplan, feedbackForClaude, isUsed, observe, pickNext, QUEUE_LAG_MS, reconcileNative, startLive, takeNext, usedSet, withoutNewLive, type LiveState } from './logic/live';
 import * as W from 'spotify-watcher';
 import { dislikedKeys } from './logic/learning';
 import { songKey } from './logic/text';
-import { parseVibe, rejectReason } from './logic/rules';
+import { newTracksOn, parseVibe, rejectReason } from './logic/rules';
 import { adjustKind, type AdjustKind } from './logic/adjust';
 import { knownArtists, updateWishes } from './logic/wishes';
 import { planTracks } from './logic/pool';
@@ -131,8 +131,10 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
       dislikedKeys: dislikedKeys(signalsRef.current, s.learned),
       moreArtists: L?.moreArtists,
     };
+    // Schakelaar "Nieuwe nummers" uit: alleen nummers die je kent.
+    if (!newTracksOn(s.rules) && lookup(t.id)?.isNew) return false;
     return !rejectReason(t, ctx);
-  }, []);
+  }, [lookup]);
 
   /** Nummers die nu spelen of klaarstaan (met naam, zodat ook een andere versie herkend wordt). */
   const inUse = useCallback(
@@ -292,6 +294,8 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
           }
         }
       }
+      // Schakelaar "Nieuwe nummers" uit: nieuwe nummers uit de lijst (ook als een oud rondje ze terugzette).
+      if (!newTracksOn(stateRef.current.rules)) L1 = withoutNewLive(L1);
       const r = observe(L1, { id: pb.item?.id ?? null, progressMs: pb.progressMs, durationMs: pb.item?.durationMs ?? 0, isPlaying: pb.isPlaying, at: now }, lookup);
       put(r.state);
       for (const a of r.actions) {
@@ -364,6 +368,16 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
     W.liveSetCandidates(candidates(L)).catch(() => undefined);
   }, [upcomingKey, native, candidates]);
 
+  // Schakelaar "Nieuwe nummers" gaat uit terwijl Live DJ loopt: meteen alle nieuwe nummers uit de lijst
+  // (de dienst krijgt via het effect hierboven de nieuwe lijst). Wat al klaarstaat in Spotify blijft.
+  const newOn = newTracksOn(state.rules);
+  useEffect(() => {
+    const L = liveRef.current;
+    if (newOn || !L) return;
+    const next = withoutNewLive(L);
+    if (next !== L) commit({ ...next, note: 'Nieuwe nummers staan uit: de DJ kiest alleen nog nummers die je kent' });
+  }, [newOn, commit]);
+
   // De lus: elke 4 s als de app open is, elke 8 s op de achtergrond (de meeluister-dienst houdt de app wakker).
   const active = state.live?.status === 'actief';
   useEffect(() => {
@@ -384,7 +398,8 @@ export function LiveProvider({ children }: { children: React.ReactNode }) {
 
   const start = useCallback(
     async (plan: Plan, mode: 'vervangen' | 'toevoegen', allowSkip: boolean) => {
-      const first = plan.items[0];
+      // Schakelaar "Nieuwe nummers" uit: niet met een nieuw nummer beginnen (ook niet uit een ouder voorstel).
+      const first = newTracksOn(stateRef.current.rules) ? plan.items[0] : plan.items.find((it) => !it.isNew) ?? plan.items[0];
       if (!first) return false;
       // Nieuwe sessie. Liep er nog een Live DJ (bv. Standaard en nu wissel je naar Gym), dan stopt die eerst
       // helemaal: anders zette een rondje of bijsturing van de oude sessie zich over de nieuwe heen, en zette

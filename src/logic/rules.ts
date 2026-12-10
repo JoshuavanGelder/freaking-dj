@@ -38,6 +38,7 @@ export const DEFAULT_RULES: Rules = {
   quickVibes: ['Coding', 'Gym', 'Eurovisie', 'Rustig', 'Frans', 'Worship'],
   count: 25,
   newEvery: 4,
+  newTracks: true,
   pcDevice: 'joshua-mooore',
   neverDevices: ['Denon'],
 };
@@ -177,6 +178,27 @@ export function isFavorite(track: Track, rules: Rules): boolean {
 }
 
 export type Enforced = { items: PlanItem[]; spares: PlanItem[]; removed: Removed[] };
+
+/** Staat de schakelaar "Nieuwe nummers" aan? (Oude opslag zonder de instelling = aan.) */
+export function newTracksOn(rules: Rules): boolean {
+  return rules.newTracks !== false;
+}
+
+/**
+ * Schakelaar "Nieuwe nummers" uit: alle nieuwe nummers eruit (ook als Claude er toch een gaf) en aanvullen
+ * met bekende reserves, tot hooguit `count`. De volgorde van de rest blijft hetzelfde.
+ */
+export function withoutNew(e: Enforced, count: number): Enforced {
+  const removed = [...e.removed];
+  const items = e.items.filter((it) => {
+    if (!it.isNew) return true;
+    removed.push({ title: it.track.name, artist: it.track.artists.join(', '), reason: 'nieuwe nummers staan uit' });
+    return false;
+  });
+  const spares = e.spares.filter((it) => !it.isNew);
+  while (items.length < count && spares.length) items.push(spares.shift()!);
+  return { items, spares, removed };
+}
 
 /**
  * Past alle harde regels toe op Claudes voorstel.

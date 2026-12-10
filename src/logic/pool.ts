@@ -233,6 +233,8 @@ export type DjRequest = {
   count: number;
   spares: number;
   newEvery: number;
+  /** Schakelaar "Nieuwe nummers": false = helemaal geen nieuwe nummers, alleen wat hij kent. */
+  newTracks: boolean;
   freshStart: number; // zoveel nummers bovenaan zonder "heard today"
   profile: 'standaard' | 'gym' | 'worship' | 'overig';
   profileNotes: string[];
@@ -350,6 +352,7 @@ export function buildRequest(args: {
     count: rules.count,
     spares: 5,
     newEvery: newEveryFor(profile, rules.newEvery),
+    newTracks: rules.newTracks !== false,
     freshStart: FRESH_START,
     profile,
     profileNotes: PROFILE_NOTES[profile],

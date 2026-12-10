@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appLagging, applyReplan, feedbackForClaude, missingQueued, observe, pickNext, QUEUE_LAG_MS, reconcileNative, startLive, takeNext, type LiveState } from './live.ts';
+import { appLagging, applyReplan, feedbackForClaude, missingQueued, observe, pickNext, QUEUE_LAG_MS, reconcileNative, startLive, takeNext, withoutNewLive, type LiveState } from './live.ts';
 import type { PlanItem, Track } from './types.ts';
 
 const tr = (id: string, artist: string, name = id): Track => ({ id, name, artists: [artist], durationMs: 200_000 });
@@ -268,4 +268,14 @@ test('reconcileNative: ouder bericht van de dienst zonder served-lijst blijft we
   const r = reconcileNative(s, { active: true, queuedId: 'b', history: [] } as any, lookup, T0 + 1000);
   assert.equal(r.queuedId, 'b');
   assert.deepEqual(r.upcoming.map((x) => x.track.id), ['c']);
+});
+
+test('schakelaar Nieuwe nummers uit: Live DJ kiest alleen nog bekende nummers, klaargezet nummer blijft', () => {
+  const { s } = setup([it('a', 'NF'), it('b', 'Kygo', 'EDM', true), it('c', 'Avicii'), it('d', 'Egzod', 'EDM', true)]);
+  const q = { ...s, queuedId: 'b', upcoming: s.upcoming.filter((x) => x.track.id !== 'b') };
+  const out = withoutNewLive(q);
+  assert.deepEqual(out.upcoming.map((x) => x.track.id), ['c']);
+  assert.equal(out.queuedId, 'b');
+  // Niets nieuws in de lijst: zelfde object (dan legt de app niets opnieuw vast).
+  assert.equal(withoutNewLive(out), out);
 });

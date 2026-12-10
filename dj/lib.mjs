@@ -18,7 +18,11 @@ export function renderRequest(r) {
   lines.push(`- now: ${r.now}`);
   lines.push(`- count: ${r.count}`);
   lines.push(`- spares: ${r.spares}`);
-  lines.push(`- newEvery: 1 new track per ${Math.max(2, r.newEvery - 1)}–${r.newEvery} known tracks`);
+  if (r.newTracks === false) {
+    lines.push('- newTracks: OFF. No new tracks at all: every item and spare comes from the pool (`ref`) or from "Proven in this vibe". This goes before newEvery, the profile instructions, moreArtists and any rule of Joshua about new tracks.');
+  } else {
+    lines.push(`- newEvery: 1 new track per ${Math.max(2, r.newEvery - 1)}–${r.newEvery} known tracks`);
+  }
   if (Number.isFinite(r.freshStart)) lines.push(`- freshStart: no "heard today" track in the first ${r.freshStart} positions`);
   lines.push(`- profile: ${r.profile || 'overig'}`);
   lines.push(`- artistStart: ${r.artistStart ?? 'none'}`);

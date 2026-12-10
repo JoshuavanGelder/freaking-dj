@@ -4,7 +4,7 @@ import * as sp from './spotify';
 import * as gh from './github';
 import { buildPool, buildRequest, bestMatch, heardKeys, ownHeard, parseAnswer, plainTrack, poolForClaude, withOwnHistory, type ClaudeItem, type ClaudeRef, type DjResponse } from '../logic/pool';
 import { computeSignals, countKey, dislikedKeys, heardRecentlyFor } from '../logic/learning';
-import { enforce, isFavorite, parseVibe, rejectReason, type EnforceContext } from '../logic/rules';
+import { enforce, isFavorite, newTracksOn, parseVibe, rejectReason, withoutNew, type EnforceContext } from '../logic/rules';
 import { artistTracks, boostWanted, isWanted, knownArtists, wishArtists } from '../logic/wishes';
 import { adjustKind, describeChange, mergeAdjusted, type AdjustKind } from '../logic/adjust';
 import { songKey } from '../logic/text';
@@ -310,7 +310,10 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
     addedIds = m.added.map((x) => x.track.id);
   }
 
-  const checked = enforce(merged, spares, { ...ctx, favorite });
+  // Schakelaar "Nieuwe nummers" uit: de app haalt zelf alles weg wat nieuw is (ook als Claude er toch een gaf).
+  const noNew = !newTracksOn(rules);
+  const enforced = enforce(merged, spares, { ...ctx, favorite });
+  const checked = noNew ? withoutNew(enforced, rules.count) : enforced;
 
   // "Meer Alex Warren": de app zorgt zelf dat het er echt in zit (ongeveer elk tweede nummer). Levert Claude te weinig,
   // dan zoekt de app nummers van die artiest op Spotify. Niet bij toevoegen/weghalen: dan blijft de rest zoals hij was.
@@ -326,7 +329,8 @@ export async function makePlan(input: DjInput): Promise<DjOutput> {
         .map((t) => {
           const k = songKey(t.name, t.artists);
           return { track: t, style, isNew: !knownKeys.has(k), energy: 4 };
-        });
+        })
+        .filter((it) => !noNew || !it.isNew);
     }
     const boosted = boostWanted(checked.items, checked.spares, extraItems, more);
     checked.items = boosted.items;

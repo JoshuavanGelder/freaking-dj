@@ -96,6 +96,9 @@ test('buildRequest: profiel, uitleg, minder nieuw bij Gym en bewezen nummers voo
   assert.equal(req.profile, 'gym');
   assert.equal(req.newEvery, newEveryFor('gym', DEFAULT_RULES.newEvery));
   assert.ok(req.newEvery >= 6);
+  assert.equal(req.newTracks, true);
+  const off = buildRequest({ id: 'g2', vibe, refs, rules: { ...DEFAULT_RULES, newTracks: false }, signals: NO_SIGNALS, learned, avoid: [], now: new Date(NOW), model: 'sonnet', stats });
+  assert.equal(off.newTracks, false);
   assert.deepEqual(req.profileNotes, PROFILE_NOTES.gym);
   assert.equal(req.pool.split('\n')[0], 't1|The Search|NF|nu|here 2x');
   assert.deepEqual(req.provenExtra, ['Till I Collapse – Eminem']);

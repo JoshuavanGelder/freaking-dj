@@ -5,6 +5,8 @@ import { C } from '../theme';
 import { Button, Card, EditableList, Field, H1, IconButton, Row, Screen, Section, T } from '../ui';
 import { DEFAULT_RULES } from '../logic/rules';
 import type { Rules } from '../logic/types';
+import { newTracksOn } from '../logic/rules';
+import { NewTracksSwitch } from './NewTracksSwitch';
 
 /** Je regels, blocklist en favorieten: alles zelf te bekijken en aan te passen. */
 export function RulesScreen() {
@@ -78,7 +80,8 @@ export function RulesScreen() {
       <Section title="Wachtrij">
         <Card>
           <Stepper label="Aantal nummers" value={r.count} min={10} max={40} onChange={(count) => set({ count })} />
-          <Stepper label="1 nieuw nummer per … bekende" value={r.newEvery} min={2} max={8} onChange={(newEvery) => set({ newEvery })} />
+          <NewTracksSwitch boxed={false} />
+          {newTracksOn(r) ? <Stepper label="1 nieuw nummer per … bekende" value={r.newEvery} min={2} max={8} onChange={(newEvery) => set({ newEvery })} /> : null}
         </Card>
       </Section>
 

@@ -5,6 +5,8 @@ import {
   artistFirst,
   consecutiveClashes,
   enforce,
+  newTracksOn,
+  withoutNew,
   groupByStyle,
   parseVibe,
   pickReplacement,
@@ -223,4 +225,21 @@ test('in de gym geskipt: weg uit de gym (ook uit de pool voor Claude), elders ge
   const { items, removed } = enforce([{ track: par, style: 'Hiphop', isNew: false, energy: 5 }, it('Till I Collapse', 'Eminem', 'Hiphop', { energy: 5 })], [], ctx('Gym', { signals: s }));
   assert.deepEqual(items.map((x) => x.track.name), ['Till I Collapse']);
   assert.equal(removed[0]?.reason, 'in de gym geskipt');
+});
+
+test('schakelaar Nieuwe nummers uit: nieuwe nummers eruit, aangevuld met bekende reserves', () => {
+  const rules = { ...DEFAULT_RULES, count: 4, newTracks: false };
+  assert.equal(newTracksOn(rules), false);
+  assert.equal(newTracksOn(DEFAULT_RULES), true);
+  // Oude opslag zonder de instelling: aan.
+  const { newTracks: _, ...old } = DEFAULT_RULES;
+  assert.equal(newTracksOn(old as typeof DEFAULT_RULES), true);
+  const items = [it('A', 'NF'), it('B', 'Kygo', 'EDM', { isNew: true }), it('C', 'Avicii'), it('D', 'Egzod', 'EDM', { isNew: true })];
+  const spares = [it('E', 'Onbekend', 'Pop', { isNew: true }), it('F', 'AC/DC'), it('G', 'Green Day')];
+  const e = enforce(items, spares, ctx('coding', { rules }));
+  const out = withoutNew(e, rules.count);
+  assert.deepEqual(out.items.map((x) => x.track.name), ['A', 'C', 'F', 'G']);
+  assert.ok(out.items.every((x) => !x.isNew));
+  assert.ok(out.spares.every((x) => !x.isNew));
+  assert.deepEqual(out.removed.filter((r) => r.reason === 'nieuwe nummers staan uit').map((r) => r.title), ['B', 'D']);
 });

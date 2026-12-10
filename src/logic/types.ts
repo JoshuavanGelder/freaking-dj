@@ -64,6 +64,8 @@ export type Rules = {
   quickVibes: string[];
   count: number; // ~25 nummers
   newEvery: number; // 1 nieuw nummer per zoveel bekende
+  /** Schakelaar "Nieuwe nummers": uit = alleen nummers die je al kent (ontbreekt bij oude opslag = aan). */
+  newTracks?: boolean;
   pcDevice: string; // naam van je pc in Spotify
   neverDevices: string[]; // nooit uit zichzelf naar deze apparaten (Denon)
 };
