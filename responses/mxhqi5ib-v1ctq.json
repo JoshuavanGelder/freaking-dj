@@ -1,0 +1,378 @@
+{
+ "id": "mxhqi5ib-v1ctq",
+ "finishedAt": "2026-12-10T15:51:46.908Z",
+ "durationMs": 24434,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "Worship met hart en ziel",
+  "note": "Je bekende worship-favorieten met een paar oudere pareltjes, aangevuld met grote anthems en rustige liederen uit dezelfde scene in een rustige golf.",
+  "items": [
+   {
+    "ref": "t4",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t8",
+    "title": "",
+    "artist": "",
+    "style": "Worship-anthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "t1",
+    "title": "",
+    "artist": "",
+    "style": "Rustige worship",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "t2",
+    "title": "",
+    "artist": "",
+    "style": "Worship-anthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Praise",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t5",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t6",
+    "title": "",
+    "artist": "",
+    "style": "Worship-anthem",
+    "new": false,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Build My Life",
+    "artist": "Pat Barrett",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t7",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "t105",
+    "title": "",
+    "artist": "",
+    "style": "Worship-anthem",
+    "new": false,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Way Maker",
+    "artist": "Leeland",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t12",
+    "title": "",
+    "artist": "",
+    "style": "Rustige worship",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "This Is Amazing Grace",
+    "artist": "Phil Wickham",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t3",
+    "title": "",
+    "artist": "",
+    "style": "Worship-anthem",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Firm Foundation (He Won't)",
+    "artist": "Cody Carnes",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t11",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Oceans (Where Feet May Fail)",
+    "artist": "Hillsong UNITED",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "t9",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Tear Off The Roof",
+    "artist": "Brandon Lake",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t117",
+    "title": "",
+    "artist": "",
+    "style": "Rustige worship",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "Jireh",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "t10",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Raise a Hallelujah",
+    "artist": "Bethel Music",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t121",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Holy Forever",
+    "artist": "Chris Tomlin",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t118",
+    "title": "",
+    "artist": "",
+    "style": "Rustige worship",
+    "new": false,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "My Lighthouse",
+    "artist": "Rend Collective",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "t120",
+    "title": "",
+    "artist": "",
+    "style": "Rustige worship",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Battle Belongs",
+    "artist": "Phil Wickham",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "t119",
+    "title": "",
+    "artist": "",
+    "style": "CCM",
+    "new": false,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Reckless Love",
+    "artist": "Cory Asbury",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Same God",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "The Blessing",
+    "artist": "Kari Jobe",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "Promises",
+    "artist": "Maverick City Music",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "You Say",
+    "artist": "Lauren Daigle",
+    "style": "CCM",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "Who You Say I Am",
+    "artist": "Hillsong Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "What A Beautiful Name",
+    "artist": "Hillsong Worship",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Living Hope",
+    "artist": "Phil Wickham",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Do It Again",
+    "artist": "Elevation Worship",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Trust In God",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   }
+  ],
+  "spares": [
+   {
+    "ref": "",
+    "title": "Yet Not I But Through Christ In Me",
+    "artist": "CityAlight",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 3
+   },
+   {
+    "ref": "",
+    "title": "Champion",
+    "artist": "Bethel Music",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 5
+   },
+   {
+    "ref": "",
+    "title": "Thank You Jesus For The Blood",
+    "artist": "Charity Gayle",
+    "style": "Rustige worship",
+    "new": true,
+    "energy": 2
+   },
+   {
+    "ref": "",
+    "title": "Million Little Miracles",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   },
+   {
+    "ref": "",
+    "title": "Only King Forever",
+    "artist": "Elevation Worship",
+    "style": "Worship-anthem",
+    "new": true,
+    "energy": 4
+   }
+  ]
+ },
+ "costUsd": 0.16633599999999998,
+ "model": "opus"
+}
